@@ -35,14 +35,171 @@
     <title>JelajahNusa.id</title>
   </head>
   <body>
-    <div>
+    <div class="align-middle d-none">
+      <main class="container">
+        <div class="kartu-utama row g-0">
+          <!-- kiri-->
+          <aside class="col-lg-5 panel-kiri">
+            <p class="nama-brand">Jelajah Nusantara</p>
+            <h1 class="judul-panel">
+              Liburan seru ke destinasi favorit Indonesia.
+            </h1>
+            <p class="teks-panel">
+              Pilih paket, isi data, dan pesananmu langsung tercatat.
+            </p>
+
+            <ul class="daftar-fasilitas">
+              <li>
+                <i class="bi bi-geo-alt"></i> Bali, Bromo, Raja Ampat, Labuan
+                Bajo
+              </li>
+              <li><i class="bi bi-people"></i> Pemandu wisata berpengalaman</li>
+              <li>
+                <i class="bi bi-camera"></i> Spot foto terbaik di setiap
+                destinasi
+              </li>
+              <li>
+                <i class="bi bi-wallet2"></i> Harga jelas, tanpa biaya
+                tersembunyi
+              </li>
+            </ul>
+          </aside>
+
+          <!-- ========== form dan invoice ========== -->
+          <div class="col-lg-7 panel-kanan">
+            <!-- ===== BAGIAN 1: FORM ===== -->
+            <section id="bagianForm">
+              <h2 class="judul-bagian">Data pemesan</h2>
+              <p class="sub">
+                Lengkapi data berikut untuk memesan paket wisata.
+              </p>
+
+              <!-- novalidate = matikan popup bawaan browser, error ditampilkan lewat JavaScript -->
+              <form id="formBooking" novalidate>
+                <div class="mb-3">
+                  <label for="nama" class="form-label">Nama pemesan</label>
+                  <input
+                    type="text"
+                    id="nama"
+                    class="form-control"
+                    placeholder="Contoh: Budi Santoso"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="paket" class="form-label">Pilihan paket</label>
+                  <select id="paket" class="form-select">
+                    <option value="">-- Pilih paket --</option>
+                    <option value="Bali Escape">
+                      Bali Escape - 3 Hari 2 Malam - Rp 2.450.000
+                    </option>
+                    <option value="Bromo Sunrise Trip">
+                      Bromo Sunrise Trip - 2 Hari 1 Malam - Rp 1.350.000
+                    </option>
+                    <option value="Raja Ampat Discovery">
+                      Raja Ampat Discovery - 4 Hari 3 Malam - Rp 5.750.000
+                    </option>
+                    <option value="Labuan Bajo Explorer">
+                      Labuan Bajo Explorer - 3 Hari 2 Malam - Rp 3.500.000
+                    </option>
+                  </select>
+                </div>
+
+                <div class="row mb-3">
+                  <div class="col-6">
+                    <label for="jumlah" class="form-label">Jumlah orang</label>
+                    <input
+                      type="number"
+                      id="jumlah"
+                      class="form-control"
+                      placeholder="Contoh: 3"
+                      min="1"
+                      max="20"
+                      required
+                    />
+                  </div>
+                  <div class="col-6">
+                    <label for="berangkat" class="form-label"
+                      >Tanggal berangkat</label
+                    >
+                    <input
+                      type="date"
+                      id="berangkat"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div id="pesanError" class="alert alert-danger d-none"></div>
+
+                <button type="submit" class="btn btn-villa w-100">
+                  Pesan Sekarang
+                </button>
+              </form>
+            </section>
+
+            <!-- ===== BAGIAN 2: INVOICE (awalnya disembunyikan dengan d-none) ===== -->
+            <section id="bagianInvoice" class="d-none">
+              <div
+                class="d-flex justify-content-between align-items-start mb-1"
+              >
+                <h2 class="judul-bagian mb-0">Invoice Booking</h2>
+                <span class="badge-status"
+                  ><i class="bi bi-check-circle-fill"></i> Terkonfirmasi</span
+                >
+              </div>
+              <p class="sub">Terima kasih, pesananmu sudah kami catat.</p>
+
+              <div class="ringkasan">
+                Atas nama <strong id="outNama"></strong> sudah booking paket
+                <strong id="outPaket"></strong>, berangkat tanggal
+                <strong id="outBerangkat"></strong>
+              </div>
+
+              <table class="table tabel-invoice">
+                <tbody>
+                  <tr>
+                    <td>Durasi</td>
+                    <td class="text-end" id="outDurasi"></td>
+                  </tr>
+                  <tr>
+                    <td>Jumlah peserta</td>
+                    <td class="text-end" id="outPeserta"></td>
+                  </tr>
+                  <tr>
+                    <td>Harga per orang</td>
+                    <td class="text-end" id="outHarga"></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="kotak-total">
+                <span>Total bayar</span>
+                <strong id="outTotal"></strong>
+              </div>
+
+              <button
+                type="button"
+                id="tombolKembali"
+                class="btn btn-outline-villa w-100"
+              >
+                Booking Lagi
+              </button>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div class="all-section">
       <nav
         class="container navbar fixed-top navbar-expand-lg py-2 px-5 mt-4 rounded-5 fw-semibold"
       >
         <div class="container">
           <a class="navbar-brand" href="#"
             ><span style="color: #193652"
-              >Jelajah<span style="color: #0288a2">Nusa</span></span
+              >Jelajah<span style="color: #03b3d7">Nusa</span></span
             ></a
           >
           <button
@@ -59,50 +216,109 @@
           <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
               <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Home</a>
+                <a class="nav-link active" aria-current="page" href="#hero-sect">Beranda</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="#">About</a>
+                <a class="nav-link" href="#about-section">Tentang Kami</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="#">Destinations</a>
+                <a class="nav-link" href="#destinations">Destinasi</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="#">Packages</a>
+                <a class="nav-link" href="#packages">Paket Wisata</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="#">Contact</a>
+                <a class="nav-link" href="#contact-us">Kontak</a>
               </li>
             </ul>
           </div>
         </div>
       </nav>
       <section
-        class="hero-section d-flex align-items-center justify-content-start overflow-hidden"
+        class="hero-section d-flex flex-column justify-content-center overflow-hidden"
+        id="hero-sect"
       >
         <div class="hero-content container fw-semibold" id="hero-section">
+          <span
+            class="hero-badge badge rounded-pill px-3 py-2 mb-3 fw-semibold d-inline-flex align-items-center gap-2"
+          >
+            <i class="fa-solid fa-star text-warning"></i> #1 Partner Wisata Nusantara
+          </span>
           <h1 class="hero-title text-start fw-bold mb-3">
             Jelajahi Keindahan Indonesia Bersama
-            <span style="color: #e87a00">Jelajah</span
-            ><span style="color: #0288a2">Nusa</span>
+            <span style="color: #ffa500">JelajahNusa</span>
           </h1>
-          <p class="text-title text-start fw-normal mb-5">
-            Dan pantai Bali hingga lautan Raja Ampat, kami merancang perjalanan
-            yang nyaman, aman dan penuh cerita
+          <p class="text-title text-start fw-normal mb-4">
+            Dari pantai Bali hingga lautan Raja Ampat, kami merancang perjalanan
+            yang nyaman, aman, dan penuh cerita.
           </p>
           <div class="cta-area d-flex flex-wrap gap-3">
             <a
-              href="#"
-              class="cta-explore text-start text-decoration-none px-4 py-3 rounded-3 fw-semibold"
+              href="#destinations"
+              class="cta-explore text-start text-decoration-none px-4 py-3 rounded-3 fw-semibold d-inline-flex align-items-center gap-2"
               id="cta-1"
-              >Explore Destinations</a
-            >
+              >Jelajahi Destinasi <i class="fa-solid fa-arrow-right"></i
+            ></a>
             <a
-              href="#"
+              href="#packages"
               class="cta-viewpackages text-start text-decoration-none px-4 py-3 rounded-3 fw-semibold border border-2"
               id="cta-2"
-              >View Packages</a
+              >Lihat Paket</a
             >
+          </div>
+          <div class="hero-trust d-flex flex-wrap align-items-center gap-3 gap-md-4 mt-4 fw-normal small">
+            <span>
+              <i class="fa-solid fa-star text-warning me-1"></i>
+              <strong>4.9/5</strong> dari 1.200+ Traveler
+            </span>
+            <span>
+              <i class="fa-solid fa-map-location-dot text-info me-1"></i>
+              <strong>50+</strong> Destinasi Eksotis
+            </span>
+          </div>
+
+          <div class="hero-search-card bg-white text-dark rounded-4 shadow-lg p-3 p-md-4 mt-4 mt-lg-5">
+            <form id="heroSearchForm" class="row g-2 g-md-3 align-items-end">
+              <div class="col-12 col-md-4">
+                <label for="heroDestinasi" class="form-label small fw-semibold text-secondary mb-1">
+                  <i class="fa-solid fa-location-dot text-info me-1"></i> Destinasi
+                </label>
+                <select id="heroDestinasi" class="form-select bg-body-tertiary">
+                  <option value="">Semua Destinasi</option>
+                  <option value="Bali Escape">Bali</option>
+                  <option value="Raja Ampat Discovery">Raja Ampat</option>
+                  <option value="Bromo Sunrise Trip">Bromo</option>
+                  <option value="Labuan Bajo Explorer">Labuan Bajo</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-3">
+                <label for="heroTanggal" class="form-label small fw-semibold text-secondary mb-1">
+                  <i class="fa-regular fa-calendar text-info me-1"></i> Tanggal
+                </label>
+                <input type="date" id="heroTanggal" class="form-control bg-body-tertiary" />
+              </div>
+              <div class="col-6 col-md-3">
+                <label for="heroPeserta" class="form-label small fw-semibold text-secondary mb-1">
+                  <i class="fa-solid fa-user-group text-info me-1"></i> Jumlah Orang
+                </label>
+                <input
+                  type="number"
+                  id="heroPeserta"
+                  class="form-control bg-body-tertiary"
+                  min="1"
+                  max="20"
+                  placeholder="2 Orang"
+                />
+              </div>
+              <div class="col-12 col-md-2">
+                <button
+                  type="submit"
+                  class="btn btn-hero-search w-100 py-2 rounded-3 fw-semibold text-white"
+                >
+                  <i class="fa-solid fa-magnifying-glass me-1"></i> Cari
+                </button>
+              </div>
+            </form>
           </div>
         </div>
         <div class="swiper">
@@ -133,412 +349,661 @@
             ></div>
           </div>
         </div>
+        <div class="hero-wave">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1440 320"
+            preserveAspectRatio="none"
+          >
+            <path
+              fill="#f3f9fb"
+              fill-opacity="1"
+              d="M0,224L48,224C96,224,192,224,288,202.7C384,181,480,139,576,101.3C672,64,768,32,864,64C960,96,1056,192,1152,202.7C1248,213,1344,139,1392,101.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+            ></path>
+          </svg>
+        </div>
       </section>
 
-      <section class="about-section container py-5" id="about-section">
-        <div class="box-grid row g-5 align-items-center">
-          <div class="col-lg-6">
-            <div class="about-grid row g-3">
-              <div class="col-md-6">
-                <div
-                  class="primary-box h-100 p-4 rounded-4 bg-light border"
-                  style="min-height: 400px"
-                ></div>
-              </div>
-              <div class="col-md-6 d-flex flex-column gap-3">
-                <div
-                  class="secondary-box flex-fill p-4 rounded-4 bg-light border"
-                ></div>
-                <div
-                  class="secondary-box flex-fill p-4 rounded-4 bg-light border"
-                ></div>
+      <section class="about-section py-5" id="about-section">
+        <div class="container pt-3 pt-md-4">
+          <div class="box-grid row g-4 g-lg-5 align-items-stretch">
+            <div class="col-lg-6">
+              <div class="about-gallery-wrapper position-relative h-100">
+                <div class="about-grid row g-3 h-100">
+                  <div class="col-md-6">
+                    <button
+                      type="button"
+                      class="bento-item primary-box w-100 h-100 p-0 border-0 rounded-4 shadow-sm position-relative overflow-hidden text-start"
+                      data-bento-index="0"
+                      data-location="Raja Ampat"
+                      aria-label="Lihat foto Raja Ampat"
+                    >
+                      <img
+                        class="bento-img w-100 h-100 object-fit-cover"
+                        alt="Raja Ampat"
+                      />
+                      <span class="bento-expand-icon rounded-circle d-inline-flex align-items-center justify-content-center">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      </span>
+                      <span class="bento-location-badge rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1">
+                        <i class="fa-solid fa-location-dot"></i> Raja Ampat
+                      </span>
+                    </button>
+                  </div>
+                  <div class="col-md-6 d-flex flex-column gap-3">
+                    <button
+                      type="button"
+                      class="bento-item secondary-box flex-fill w-100 p-0 border-0 rounded-4 shadow-sm position-relative overflow-hidden text-start"
+                      data-bento-index="1"
+                      data-location="Gunung Bromo"
+                      aria-label="Lihat foto Gunung Bromo"
+                    >
+                      <img
+                        class="bento-img w-100 h-100 object-fit-cover"
+                        alt="Gunung Bromo"
+                      />
+                      <span class="bento-expand-icon rounded-circle d-inline-flex align-items-center justify-content-center">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      </span>
+                      <span class="bento-location-badge rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1">
+                        <i class="fa-solid fa-location-dot"></i> Bromo
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      class="bento-item secondary-box flex-fill w-100 p-0 border-0 rounded-4 shadow-sm position-relative overflow-hidden text-start"
+                      data-bento-index="2"
+                      data-location="Pulau Bali"
+                      aria-label="Lihat foto Pulau Bali"
+                    >
+                      <img
+                        class="bento-img w-100 h-100 object-fit-cover"
+                        alt="Pulau Bali"
+                      />
+                      <span class="bento-expand-icon rounded-circle d-inline-flex align-items-center justify-content-center">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      </span>
+                      <span class="bento-location-badge rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1">
+                        <i class="fa-solid fa-location-dot"></i> Bali
+                      </span>
+                    </button>
+                  </div>
+                </div>
+                <div class="about-stat-badge bg-white rounded-4 shadow px-3 py-2 d-none d-sm-flex align-items-center gap-2">
+                  <span class="fw-bold fs-3 lh-1" style="color: #ffa500">5+</span>
+                  <span class="small fw-semibold lh-sm" style="color: #193652">
+                    Tahun<br />Pengalaman
+                  </span>
+                </div>
               </div>
             </div>
+            <div
+              class="about-info col-lg-6 d-flex flex-column justify-content-center"
+              id="about-info"
+            >
+              <div class="about-info-content">
+                <span class="tagline-about text-uppercase fw-semibold d-inline-block mb-2">
+                  TENTANG KAMI
+                </span>
+                <h2 class="about-title fw-bold mb-3" style="color: #193652">
+                  Perjalanan yang dirancang dengan hati
+                </h2>
+                <p class="about-text text-secondary mb-4">
+                  JelajahNusa adalah agen perjalanan berbasis di Bogor yang
+                  membantu Anda menemukan destinasi terbaik Nusantara dengan
+                  pemandu lokal, harga transparan, dan layanan yang ramah.
+                </p>
+                <ul
+                  class="ab-us-quality list-unstyled d-flex flex-column gap-3 mb-0"
+                >
+                  <li
+                    class="quality-ab d-flex align-items-start gap-3 shadow-sm p-3 bg-white rounded-4"
+                  >
+                    <span class="customicon-ab flex-shrink-0 rounded-circle d-inline-flex align-items-center justify-content-center">
+                      <i class="fa-solid fa-location-dot"></i>
+                    </span>
+                    <div class="quality-ab-txt">
+                      <h3 class="title-quality fw-bold fs-5 mb-1" style="color: #193652">
+                        Pemandu Lokal
+                      </h3>
+                      <p class="text-quality text-secondary mb-0">
+                        Berpengalaman di setiap destinasi
+                      </p>
+                    </div>
+                  </li>
+                  <li
+                    class="quality-ab d-flex align-items-start gap-3 shadow-sm p-3 bg-white rounded-4"
+                  >
+                    <span class="customicon-ab flex-shrink-0 rounded-circle d-inline-flex align-items-center justify-content-center">
+                      <i class="fa-solid fa-shield"></i>
+                    </span>
+                    <div class="quality-ab-txt">
+                      <h3 class="title-quality fw-bold fs-5 mb-1" style="color: #193652">
+                        Aman & Terpercaya
+                      </h3>
+                      <p class="text-quality text-secondary mb-0">
+                        Perjalanan terjamin dari awal hingga akhir
+                      </p>
+                    </div>
+                  </li>
+                  <li
+                    class="quality-ab d-flex align-items-start gap-3 shadow-sm p-3 bg-white rounded-4"
+                  >
+                    <span class="customicon-ab flex-shrink-0 rounded-circle d-inline-flex align-items-center justify-content-center">
+                      <i class="fa-regular fa-clock"></i>
+                    </span>
+                    <div class="quality-ab-txt">
+                      <h3 class="title-quality fw-bold fs-5 mb-1" style="color: #193652">
+                        Fleksibel
+                      </h3>
+                      <p class="text-quality text-secondary mb-0">
+                        Jadwal dan paket bisa disesuaikan
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Gallery Lightbox Modal -->
+      <div
+        class="modal fade"
+        id="aboutLightboxModal"
+        tabindex="-1"
+        aria-labelledby="aboutLightboxTitle"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+            <div class="modal-header border-0 pb-0">
+              <h5 class="modal-title fw-bold" id="aboutLightboxTitle" style="color: #193652">
+                Galeri Nusantara
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body p-3 p-md-4">
+              <img
+                id="aboutLightboxImg"
+                src=""
+                alt=""
+                class="w-100 rounded-3 object-fit-contain"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="destination-section py-5" id="destinations">
+        <div class="container">
+          <div class="section-title text-center mb-5">
+            <span
+              class="section-category fw-semibold text-uppercase d-inline-block mb-2"
+              style="color: #0288a2"
+              >DESTINASI</span
+            >
+            <h2
+              class="primary-section-title fw-bold mb-3"
+              style="color: #193652"
+            >
+              Destinasi Populer Nusantara
+            </h2>
+            <p class="primary-section-text mx-auto mb-0">
+              Empat tempat yang paling sering dipilih para pelancong kami.
+            </p>
           </div>
           <div
-            class="about-info col-lg-6 d-flex justify-content-start"
-            id="about-info"
+            class="card-flex row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-md-4"
           >
-            <div class="about-info-content bg-body-secondary rounded-5 px-4 py-5">
-              <span class="tagline-about" style="color: #9bb2b7">
-                TENTANG KAMI
-              </span>
-              <h2 class="about-title fw-bold pt-2">
-                Perjalanan yang dirancang dengan hati
-              </h2>
-              <p class="about-text py-3">
-                JelajahNusa adalah agen perjalanan berbasis di-Bogor yang mem
-                bantu Anda menemukan destinasi terbaik Nusantara dengan pemandu
-                lokal, harga transparan, dan layanan yang ramah.
-              </p>
-              <ul
-                class="ab-us-quality list-unstyled d-flex flex-column gap-3 mb-0"
+            <div class="col destination-card-col">
+              <div
+                class="destination-card h-100 d-flex flex-column bg-white rounded-4 shadow-sm border overflow-hidden position-relative"
               >
-                <li
-                  class="quality-ab d-flex align-items-start gap-3 shadow-sm p-3 mb-2 bg-body-tertiary rounded"
+                <div
+                  class="card-destination-img position-relative overflow-hidden"
                 >
-                  <span class="customicon-ab p-1 lex-shrink-0 rounded-circle">
-                    <i class="fa-solid fa-location-dot"></i>
-                  </span>
-                  <div class="quality-ab-txt">
-                    <h3 class="title-quality fw-bold fs-5">Pemandu Lokal</h3>
-                    <p class="text-quality mb-0">
-                      Berpengalaman di-setiap destinasi
-                    </p>
-                  </div>
-                </li>
-                <li
-                  class="quality-ab d-flex align-items-start gap-3 shadow-sm p-3 mb-2 bg-body-tertiary rounded"
+                  <span
+                    class="span-category-place position-absolute top-0 start-0 m-3 rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1"
+                  ></span>
+                  <img class="w-100 h-100 object-fit-cover" />
+                </div>
+                <div
+                  class="card-destination-info d-flex flex-column flex-grow-1 p-3 p-md-4"
                 >
-                  <span class="customicon-ab p-1 flex-shrink-0 rounded-circle">
-                    <i class="fa-solid fa-shield"></i>
-                  </span>
-                  <div class="quality-ab-txt">
-                    <h3 class="title-quality fw-bold fs-5"> 
-                      Aman & Terpercaya
-                    </h3>
-                    <p class="text-quality mb-0">
-                      Perjalanan terjamin dari awal hingga akhir
-                    </p>
-                  </div>
-                </li>
-                <li
-                  class="quality-ab d-flex align-items-start gap-3 shadow-sm p-3 mb-2 bg-body-tertiary rounded"
-                >
-                  <span class="customicon-ab p-1 flex-shrink-0 rounded-circle">
-                    <i class="fa-regular fa-clock"></i>
-                  </span>
-                  <div class="quality-ab-txt">
-                    <h3 class="title-quality fw-bold fs-5">Fleksibel</h3>
-                    <p class="text-quality mb-0">
-                      Jadwal dan paket bisa disesuaikan
-                    </p>
-                  </div>
-                </li>
-              </ul>
+                  <span class="destination-meta small fw-semibold mb-1"></span>
+                  <h3 class="destination-card-title fw-bold mb-2"></h3>
+                  <p
+                    class="destination-card-text flex-grow-1 mb-3"
+                  ></p>
+                  <a
+                    href="destinasi.html"
+                    class="detail-card-destination stretched-link text-decoration-none fw-semibold mt-auto d-inline-flex align-items-center gap-2"
+                    >Baca selengkapnya <i class="fa-solid fa-arrow-right"></i
+                  ></a>
+                </div>
+              </div>
             </div>
+          </div>
+          <div class="text-center mt-4 mt-md-5">
+            <a
+              href="destinasi.html"
+              class="btn btn-outline-destinations px-4 py-2 rounded-pill fw-semibold d-inline-flex align-items-center gap-2"
+            >
+              Lihat Semua Destinasi <i class="fa-solid fa-arrow-right"></i>
+            </a>
           </div>
         </div>
       </section>
 
-      <section class="destination-section container py-5" id="destinations">
-        <div class="section-title text-center mb-5">
-          <span
-            class="section-category fw-semibold text-uppercase d-inline-block mb-2"
-            style="color: #0288a2"
-            >DESTINASI</span
+      <section class="package-section py-5" id="packages">
+        <div class="container">
+          <div class="section-title text-center mb-4">
+            <span
+              class="section-category fw-semibold text-uppercase d-inline-block mb-2"
+              style="color: #0288a2"
+              >PAKET WISATA</span
+            >
+            <h2
+              class="primary-section-title fw-bold mb-3"
+              style="color: #193652"
+            >
+              Wujudkan Liburan
+              <span style="font-style: italic">Impian</span> Anda
+            </h2>
+            <p class="primary-section-text mx-auto mb-0">
+              Pilihan paket lengkap dengan harga transparan dan pemandu lokal.
+            </p>
+          </div>
+          <div
+            class="p-card-sorting row row-cols-3 row-cols-sm-auto justify-content-center g-2 mb-4 mb-md-5"
+            role="group"
+            aria-label="Filter paket wisata"
           >
-          <h2 class="primary-section-title fw-bold mb-3" style="color: #193652">
-            Explore Popular Destinations
-          </h2>
-          <p class="primary-section-text text-secondary mx-auto mb-0">
-            Empat tempat yang paling sering dipilih para pelancong kami.
-          </p>
-        </div>
-        <div class="card-flex row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-md-4">
-          <div class="col destination-card-col">
-            <div
-              class="destination-card h-100 d-flex flex-column bg-white rounded-4 shadow-sm border overflow-hidden"
-            >
-              <div class="card-destination-img position-relative overflow-hidden">
-                <span
-                  class="span-category-place position-absolute top-0 start-0 m-3 rounded-pill px-3 py-1 fw-semibold"
-                ></span>
-                <img class="w-100 h-100 object-fit-cover" />
-              </div>
-              <div class="card-destination-info d-flex flex-column flex-grow-1 p-3 p-md-4">
-                <h3 class="destination-card-title fw-bold mb-2"></h3>
-                <p class="destination-card-text text-secondary flex-grow-1 mb-3"></p>
-                <a
-                  href="#"
-                  class="detail-card-destination text-decoration-none fw-semibold mt-auto d-inline-flex align-items-center gap-2"
-                  >Lihat selanjutnya <i class="fa-solid fa-arrow-right"></i
-                ></a>
+            <div class="col">
+              <button
+                type="button"
+                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold active"
+                aria-pressed="true"
+              >
+                Semua
+              </button>
+            </div>
+            <div class="col">
+              <button
+                type="button"
+                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold"
+                aria-pressed="false"
+              >
+                Pantai &amp; Pulau
+              </button>
+            </div>
+            <div class="col">
+              <button
+                type="button"
+                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold"
+                aria-pressed="false"
+              >
+                Gunung
+              </button>
+            </div>
+            <div class="col">
+              <button
+                type="button"
+                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold"
+                aria-pressed="false"
+              >
+                Sabana
+              </button>
+            </div>
+            <div class="col">
+              <button
+                type="button"
+                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold"
+                aria-pressed="false"
+              >
+                Lainnya
+              </button>
+            </div>
+          </div>
+          <div class="card-flex row row-cols-1 row-cols-lg-2 g-4">
+            <div class="col package-card-col">
+              <div
+                class="package-card h-100 bg-white rounded-4 shadow-sm border overflow-hidden"
+              >
+                <div class="row g-0 h-100">
+                  <div
+                    class="col-sm-5 card-package-img position-relative overflow-hidden"
+                  >
+                    <span
+                      class="span-category-place position-absolute top-0 start-0 m-3 rounded-pill px-3 py-1 fw-semibold"
+                    ></span>
+                    <span
+                      class="badge-terlaris d-none position-absolute top-0 end-0 m-3 rounded-pill px-3 py-1 fw-semibold text-white"
+                    >
+                      <i class="fa-solid fa-fire me-1"></i> Terlaris
+                    </span>
+                    <img class="w-100 h-100 object-fit-cover" />
+                  </div>
+                  <div
+                    class="col-sm-7 card-package-info d-flex flex-column p-3 p-md-4"
+                  >
+                    <div
+                      class="d-flex justify-content-between align-items-start gap-2 mb-2"
+                    >
+                      <h3 class="package-card-title fw-bold mb-0"></h3>
+                      <span
+                        class="package-rating badge rounded-pill px-2 py-1 fw-semibold flex-shrink-0"
+                      ></span>
+                    </div>
+                    <p class="package-card-text mb-3"></p>
+                    <div
+                      class="package-inclusions d-flex flex-wrap gap-2 mb-3"
+                    >
+                      <span class="inclusion-pill rounded-pill px-2 py-1 small">
+                        <i class="fa-solid fa-hotel me-1"></i>Hotel
+                      </span>
+                      <span class="inclusion-pill rounded-pill px-2 py-1 small">
+                        <i class="fa-solid fa-van-shuttle me-1"></i>Transport
+                      </span>
+                      <span class="inclusion-pill rounded-pill px-2 py-1 small">
+                        <i class="fa-solid fa-utensils me-1"></i>Makan
+                      </span>
+                      <span class="inclusion-pill rounded-pill px-2 py-1 small">
+                        <i class="fa-solid fa-compass me-1"></i>Pemandu
+                      </span>
+                    </div>
+                    <div
+                      class="package-transaction border-top pt-3 mt-auto d-flex flex-wrap align-items-center justify-content-between gap-3"
+                    >
+                      <div>
+                        <span class="d-block text-secondary" style="font-size: 12px">
+                          Mulai dari
+                        </span>
+                        <div class="d-flex align-items-baseline gap-1">
+                          <span class="package-card-price fw-bold fs-4"></span>
+                          <span class="small text-secondary">/ orang</span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        class="btn btn-package-detail px-3 py-2 rounded-3 fw-semibold"
+                      >
+                        Detail Paket <i class="fa-solid fa-arrow-right ms-1"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="package-section">
-        <div class="card-flex row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-md-4">
-          <div class="col destination-card-col">
-            <div
-              class="destination-card h-100 d-flex flex-column bg-white rounded-4 shadow-sm border overflow-hidden"
+      <section class="contact-section py-5" id="contact-us">
+        <div class="container">
+          <!-- Heading Section -->
+          <div class="section-title text-center mb-5">
+            <span
+              class="section-category fw-semibold text-uppercase d-inline-flex align-items-center gap-2 mb-2"
+              style="color: #0288a2"
             >
-              <div class="card-destination-img position-relative overflow-hidden">
-                <span
-                  class="span-category-place position-absolute top-0 start-0 m-3 rounded-pill px-3 py-1 fw-semibold"
-                ></span>
-                <img class="w-100 h-100 object-fit-cover" />
-              </div>
-              <div class="card-destination-info d-flex flex-column flex-grow-1 p-3 p-md-4">
-                <h3 class="destination-card-title fw-bold mb-2"></h3>
-                <p class="destination-card-text text-secondary flex-grow-1 mb-3"></p>
-                <a
-                  href="#"
-                  class="detail-card-destination text-decoration-none fw-semibold mt-auto d-inline-flex align-items-center gap-2"
-                  >Lihat selanjutnya <i class="fa-solid fa-arrow-right"></i
-                ></a>
-              </div>
-            </div>
+              <i class="fa-solid fa-headset"></i> Hubungi Kami
+            </span>
+            <h2 class="contact-title fw-bold mb-3" style="color: #193652">
+              Ada Pertanyaan? Kami Siap Membantu
+            </h2>
+            <p class="contact-desc text-secondary mx-auto mb-0">
+              Punya pertanyaan seputar destinasi wisata, paket perjalanan, atau
+              konsultasi itinerary JelajahNusa? Kirimkan pesan Anda kepada tim
+              kami.
+            </p>
           </div>
-        </div>
-      </section>
 
-      <section class="contact-section container py-5" id="contact-us">
-        <!-- Heading Section -->
-        <div class="section-title text-center mb-5">
-          <span
-            class="section-category fw-semibold text-uppercase d-inline-flex align-items-center gap-2 mb-2"
-            style="color: #0288a2"
-          >
-            <i class="fa-solid fa-headset"></i> Hubungi Kami
-          </span>
-          <h2 class="contact-title fw-bold mb-3" style="color: #193652">
-            Ada Pertanyaan? Kami Siap Membantu
-          </h2>
-          <p class="contact-desc text-secondary mx-auto mb-0">
-            Punya pertanyaan seputar destinasi wisata, paket perjalanan, atau
-            konsultasi itinerary JelajahNusa? Kirimkan pesan Anda kepada tim
-            kami.
-          </p>
-        </div>
-
-        <!-- Contact Content -->
-        <div class="row g-4 g-lg-5 align-items-stretch">
-          <!-- Info Column -->
-          <div class="col-lg-5">
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-1 g-3 h-100">
-              <div class="col">
-                <div
-                  class="contact-info-card d-flex align-items-center gap-3 p-3 bg-white rounded-4 shadow-sm border h-100"
-                >
-                  <span
-                    class="contact-icon-box d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+          <!-- Contact Content -->
+          <div class="row g-4 g-lg-5 align-items-stretch">
+            <!-- Info Column -->
+            <div class="col-lg-5">
+              <div class="row row-cols-1 row-cols-md-2 row-cols-lg-1 g-3 h-100">
+                <div class="col">
+                  <div
+                    class="contact-info-card d-flex align-items-center gap-3 p-3 bg-white rounded-4 shadow-sm border h-100"
                   >
-                    <i class="fa-solid fa-envelope"></i>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="small text-secondary fw-semibold">
-                      Email Resmi
-                    </div>
-                    <a
-                      href="mailto:support@jelajahnusa.id"
-                      class="fw-bold text-decoration-none text-break"
-                      style="color: #193652"
+                    <span
+                      class="contact-icon-box d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
                     >
-                      support@jelajahnusa.id
-                    </a>
+                      <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="small text-secondary fw-semibold">
+                        Email Resmi
+                      </div>
+                      <a
+                        href="mailto:support@jelajahnusa.id"
+                        class="fw-bold text-decoration-none text-break"
+                        style="color: #193652"
+                      >
+                        support@jelajahnusa.id
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="col">
-                <div
-                  class="contact-info-card d-flex align-items-center gap-3 p-3 bg-white rounded-4 shadow-sm border h-100"
-                >
-                  <span
-                    class="contact-icon-box d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                <div class="col">
+                  <div
+                    class="contact-info-card d-flex align-items-center gap-3 p-3 bg-white rounded-4 shadow-sm border h-100"
                   >
-                    <i class="fa-solid fa-phone"></i>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="small text-secondary fw-semibold">
-                      Telepon / WhatsApp
-                    </div>
-                    <a
-                      href="tel:+6281234567890"
-                      class="fw-bold text-decoration-none"
-                      style="color: #193652"
+                    <span
+                      class="contact-icon-box d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
                     >
-                      +62 812-3456-7890
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col">
-                <div
-                  class="contact-info-card d-flex align-items-center gap-3 p-3 bg-white rounded-4 shadow-sm border h-100"
-                >
-                  <span
-                    class="contact-icon-box d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
-                  >
-                    <i class="fa-solid fa-location-dot"></i>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="small text-secondary fw-semibold">
-                      Alamat Kantor
-                    </div>
-                    <div class="fw-bold" style="color: #193652">
-                      Jl. Poras No. 07, Bogor, Jawa Barat, Indonesia
+                      <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="small text-secondary fw-semibold">
+                        Telepon / WhatsApp
+                      </div>
+                      <a
+                        href="tel:+6281234567890"
+                        class="fw-bold text-decoration-none"
+                        style="color: #193652"
+                      >
+                        +62 812-3456-7890
+                      </a>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="col">
-                <div
-                  class="contact-info-card d-flex align-items-center gap-3 p-3 bg-white rounded-4 shadow-sm border h-100"
-                >
-                  <span
-                    class="contact-icon-box d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                <div class="col">
+                  <div
+                    class="contact-info-card d-flex align-items-center gap-3 p-3 bg-white rounded-4 shadow-sm border h-100"
                   >
-                    <i class="fa-solid fa-clock"></i>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="small text-secondary fw-semibold">
-                      Jam Layanan
+                    <span
+                      class="contact-icon-box d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                    >
+                      <i class="fa-solid fa-location-dot"></i>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="small text-secondary fw-semibold">
+                        Alamat Kantor
+                      </div>
+                      <div class="fw-bold" style="color: #193652">
+                        Jl. Poras No. 07, Bogor, Jawa Barat, Indonesia
+                      </div>
                     </div>
-                    <div class="fw-bold" style="color: #193652">
-                      Senin - Jumat, 08.00 - 17.00 WIB
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div
+                    class="contact-info-card d-flex align-items-center gap-3 p-3 bg-white rounded-4 shadow-sm border h-100"
+                  >
+                    <span
+                      class="contact-icon-box d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                    >
+                      <i class="fa-solid fa-clock"></i>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="small text-secondary fw-semibold">
+                        Jam Layanan
+                      </div>
+                      <div class="fw-bold" style="color: #193652">
+                        Senin - Jumat, 08.00 - 17.00 WIB
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Form Column -->
-          <div class="col-lg-7">
-            <div
-              class="formulir-box bg-white p-4 p-md-5 rounded-4 shadow-sm border h-100"
-            >
-              <h3 class="fw-bold fs-4 mb-2" style="color: #193652">
-                Kirim Pesan Langsung
-              </h3>
-              <p class="text-secondary small mb-4">
-                Isi formulir berikut dan tim kami akan membalas dalam 1x24 jam
-                kerja.
-              </p>
+            <!-- Form Column -->
+            <div class="col-lg-7">
+              <div
+                class="formulir-box bg-white p-4 p-md-5 rounded-4 shadow-sm border h-100"
+              >
+                <h3 class="fw-bold fs-4 mb-2" style="color: #193652">
+                  Kirim Pesan Langsung
+                </h3>
+                <p class="text-secondary small mb-4">
+                  Isi formulir berikut dan tim kami akan membalas dalam 1x24 jam
+                  kerja.
+                </p>
 
-              <form id="contactForm" class="needs-validation" novalidate>
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
+                <form id="contactForm" class="needs-validation" novalidate>
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label
+                        for="contactName"
+                        class="form-label fw-semibold small"
+                        style="color: #193652"
+                        >Nama Lengkap</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control bg-body-tertiary"
+                        id="contactName"
+                        placeholder="Masukkan nama Anda"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Mohon masukkan nama lengkap Anda.
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label
+                        for="contactEmail"
+                        class="form-label fw-semibold small"
+                        style="color: #193652"
+                        >Alamat Email</label
+                      >
+                      <input
+                        type="email"
+                        class="form-control bg-body-tertiary"
+                        id="contactEmail"
+                        placeholder="nama@email.com"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Mohon masukkan alamat email yang valid.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
                     <label
-                      for="contactName"
+                      for="contactSubject"
                       class="form-label fw-semibold small"
                       style="color: #193652"
-                      >Nama Lengkap</label
+                      >Subjek Pesan</label
                     >
                     <input
                       type="text"
                       class="form-control bg-body-tertiary"
-                      id="contactName"
-                      placeholder="Masukkan nama Anda"
+                      id="contactSubject"
+                      placeholder="Contoh: Tanya paket wisata Raja Ampat"
                       required
                     />
                     <div class="invalid-feedback">
-                      Mohon masukkan nama lengkap Anda.
+                      Mohon isi subjek pesan Anda.
                     </div>
                   </div>
-                  <div class="col-md-6">
+
+                  <div class="mb-4">
                     <label
-                      for="contactEmail"
+                      for="contactMessage"
                       class="form-label fw-semibold small"
                       style="color: #193652"
-                      >Alamat Email</label
+                      >Pesan Anda</label
                     >
-                    <input
-                      type="email"
+                    <textarea
                       class="form-control bg-body-tertiary"
-                      id="contactEmail"
-                      placeholder="nama@email.com"
+                      id="contactMessage"
+                      rows="4"
+                      placeholder="Tuliskan pesan atau pertanyaan Anda di sini..."
                       required
-                    />
+                    ></textarea>
                     <div class="invalid-feedback">
-                      Mohon masukkan alamat email yang valid.
+                      Mohon tuliskan pesan Anda sebelum mengirim.
                     </div>
                   </div>
-                </div>
 
-                <div class="mb-3">
-                  <label
-                    for="contactSubject"
-                    class="form-label fw-semibold small"
-                    style="color: #193652"
-                    >Subjek Pesan</label
-                  >
-                  <input
-                    type="text"
-                    class="form-control bg-body-tertiary"
-                    id="contactSubject"
-                    placeholder="Contoh: Tanya paket wisata Raja Ampat"
-                    required
-                  />
-                  <div class="invalid-feedback">
-                    Mohon isi subjek pesan Anda.
-                  </div>
-                </div>
-
-                <div class="mb-4">
-                  <label
-                    for="contactMessage"
-                    class="form-label fw-semibold small"
-                    style="color: #193652"
-                    >Pesan Anda</label
-                  >
-                  <textarea
-                    class="form-control bg-body-tertiary"
-                    id="contactMessage"
-                    rows="4"
-                    placeholder="Tuliskan pesan atau pertanyaan Anda di sini..."
-                    required
-                  ></textarea>
-                  <div class="invalid-feedback">
-                    Mohon tuliskan pesan Anda sebelum mengirim.
-                  </div>
-                </div>
-
-                <button
-                  type="submit"
-                  class="btn btn-contact w-100 py-3 rounded-pill fw-semibold text-white d-inline-flex align-items-center justify-content-center gap-2"
-                >
-                  Kirim Pesan Sekarang <i class="fa-solid fa-paper-plane"></i>
-                </button>
-
-                <div
-                  id="contactSuccessAlert"
-                  class="alert alert-success d-none d-flex align-items-start gap-3 rounded-4 shadow-sm border-0 border-start border-4 border-success mt-3 mb-0"
-                  role="alert"
-                >
-                  <i class="fa-solid fa-circle-check fs-5 mt-1 flex-shrink-0"></i>
-                  <div class="flex-grow-1">
-                    <strong class="d-block">Pesan Berhasil Dikirim!</strong>
-                    <span id="contactSuccessText" class="small"></span>
-                  </div>
                   <button
-                    type="button"
-                    class="btn-close flex-shrink-0"
-                    aria-label="Close"
-                    data-alert-close="contactSuccessAlert"
-                  ></button>
-                </div>
+                    type="submit"
+                    class="btn btn-contact w-100 py-3 rounded-pill fw-semibold text-white d-inline-flex align-items-center justify-content-center gap-2"
+                  >
+                    Kirim Pesan Sekarang <i class="fa-solid fa-paper-plane"></i>
+                  </button>
 
-                <div
-                  id="contactFailAlert"
-                  class="alert alert-danger d-none d-flex align-items-start gap-3 rounded-4 shadow-sm border-0 border-start border-4 border-danger mt-3 mb-0"
-                  role="alert"
-                >
-                  <i class="fa-solid fa-circle-exclamation fs-5 mt-1 flex-shrink-0"></i>
-                  <div class="flex-grow-1">
-                    <strong class="d-block">Formulir Belum Lengkap</strong>
-                    <span id="contactFailText" class="small"></span>
+                  <div
+                    id="contactSuccessAlert"
+                    class="alert alert-success d-none d-flex align-items-start gap-3 rounded-4 shadow-sm border-0 border-start border-4 border-success mt-3 mb-0"
+                    role="alert"
+                  >
+                    <i
+                      class="fa-solid fa-circle-check fs-5 mt-1 flex-shrink-0"
+                    ></i>
+                    <div class="flex-grow-1">
+                      <strong class="d-block">Pesan Berhasil Dikirim!</strong>
+                      <span id="contactSuccessText" class="small"></span>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-close flex-shrink-0"
+                      aria-label="Close"
+                      data-alert-close="contactSuccessAlert"
+                    ></button>
                   </div>
-                  <button
-                    type="button"
-                    class="btn-close flex-shrink-0"
-                    aria-label="Close"
-                    data-alert-close="contactFailAlert"
-                  ></button>
-                </div>
-              </form>
+
+                  <div
+                    id="contactFailAlert"
+                    class="alert alert-danger d-none d-flex align-items-start gap-3 rounded-4 shadow-sm border-0 border-start border-4 border-danger mt-3 mb-0"
+                    role="alert"
+                  >
+                    <i
+                      class="fa-solid fa-circle-exclamation fs-5 mt-1 flex-shrink-0"
+                    ></i>
+                    <div class="flex-grow-1">
+                      <strong class="d-block">Formulir Belum Lengkap</strong>
+                      <span id="contactFailText" class="small"></span>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-close flex-shrink-0"
+                      aria-label="Close"
+                      data-alert-close="contactFailAlert"
+                    ></button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </div>
       </section>
-
 
       <footer class="footer-section" style="background-color: #ffffff">
         <div
@@ -549,23 +1014,29 @@
               >Jelajah<span style="color: #0288a2">Nusa</span></span
             >
             <p class="footer-text fw-light fs-6 mb-0">
-              Menemani setiap langkah Anda dalam perjalanan Nusantara yang nyaman
-              dan penuh cerita
+              Menemani setiap langkah Anda dalam perjalanan Nusantara yang
+              nyaman dan penuh cerita
             </p>
           </div>
           <div
             class="nav-link-footer row row-cols-2 row-cols-sm-auto g-2 g-sm-3 flex-shrink-0"
           >
-            <a href="#" class="nav-footer col fw-semibold">Home</a>
-            <a href="#" class="nav-footer col fw-semibold">About</a>
-            <a href="#" class="nav-footer col fw-semibold">Packages</a>
-            <a href="#" class="nav-footer col fw-semibold">Destinations</a>
-            <a href="#" class="nav-footer col fw-semibold">Contact</a>
+            <a href="#hero-sect" class="nav-footer col fw-semibold">Beranda</a>
+            <a href="#about-section" class="nav-footer col fw-semibold">Tentang Kami</a>
+            <a href="#packages" class="nav-footer col fw-semibold">Paket Wisata</a>
+            <a href="#destinations" class="nav-footer col fw-semibold">Destinasi</a>
+            <a href="#contact-us" class="nav-footer col fw-semibold">Kontak</a>
           </div>
         </div>
-        <hr class="container border border-1 border-secondary opacity-50 d-flex align-items-center justify-content-center m-auto mb-3">
-        <div class="copyright-area container text-center py-4"><span class="copyright-footer fw-light fs-6 text-start"><i class="fa-regular fa-copyright"></i> 2026 JelajahNusa Jl. Poras, No. 07, Bogor.</span></div>
-        
+        <hr
+          class="container border border-1 border-secondary opacity-50 d-flex align-items-center justify-content-center m-auto mb-3"
+        />
+        <div class="copyright-area container text-center py-4">
+          <span class="copyright-footer fw-light fs-6 text-start"
+            ><i class="fa-regular fa-copyright"></i> 2026 JelajahNusa Jl. Poras,
+            No. 07, Bogor.</span
+          >
+        </div>
       </footer>
     </div>
     <script>
