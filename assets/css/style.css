@@ -503,8 +503,12 @@ section {
   }
 }
 
+.package-img-badges {
+  z-index: 2;
+  pointer-events: none;
+}
+
 .badge-terlaris {
-  z-index: 1;
   font-size: 12px;
   background-color: #e87a00;
   box-shadow: 0 4px 10px rgba(232, 122, 0, 0.35);
@@ -980,5 +984,9 @@ section {
   .detail-card-destination,
   .btn-package-detail {
     font-size: 13px;
+  }
+
+  .sorting-button-packages {
+    font-size: 12px;
   }
 }

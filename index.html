@@ -61,22 +61,22 @@
             <span class="navbar-toggler-icon"></span>
           </button>
           <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-              <li class="nav-item">
+            <ul class="navbar-nav ms-auto ">
+              <li class="nav-item fw-semibold">
                 <a class="nav-link active" aria-current="page" href="#hero-sect"
                   >Beranda</a
                 >
               </li>
-              <li class="nav-item">
+              <li class="nav-item fw-semibold">
                 <a class="nav-link" href="#about-section">Tentang Kami</a>
               </li>
-              <li class="nav-item">
+              <li class="nav-item fw-semibold">
                 <a class="nav-link" href="#destinations">Destinasi</a>
               </li>
-              <li class="nav-item">
+              <li class="nav-item fw-semibold">
                 <a class="nav-link" href="#packages">Paket Wisata</a>
               </li>
-              <li class="nav-item">
+              <li class="nav-item fw-semibold">
                 <a class="nav-link" href="#contact-us">Kontak</a>
               </li>
             </ul>
@@ -490,7 +490,8 @@
             <div class="col">
               <button
                 type="button"
-                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold active"
+                class="btn sorting-button-packages w-100 h-100 d-flex align-items-center justify-content-center px-2 px-sm-3 py-2 rounded-pill fw-semibold active"
+                data-filter="all"
                 aria-pressed="true"
               >
                 Semua
@@ -499,7 +500,8 @@
             <div class="col">
               <button
                 type="button"
-                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold"
+                class="btn sorting-button-packages w-100 h-100 d-flex align-items-center justify-content-center px-2 px-sm-3 py-2 rounded-pill fw-semibold"
+                data-filter="pantai"
                 aria-pressed="false"
               >
                 Pantai &amp; Pulau
@@ -508,7 +510,8 @@
             <div class="col">
               <button
                 type="button"
-                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold"
+                class="btn sorting-button-packages w-100 h-100 d-flex align-items-center justify-content-center px-2 px-sm-3 py-2 rounded-pill fw-semibold"
+                data-filter="gunung"
                 aria-pressed="false"
               >
                 Gunung
@@ -517,7 +520,8 @@
             <div class="col">
               <button
                 type="button"
-                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold"
+                class="btn sorting-button-packages w-100 h-100 d-flex align-items-center justify-content-center px-2 px-sm-3 py-2 rounded-pill fw-semibold"
+                data-filter="sabana"
                 aria-pressed="false"
               >
                 Sabana
@@ -526,7 +530,8 @@
             <div class="col">
               <button
                 type="button"
-                class="btn sorting-button-packages w-100 px-3 py-2 rounded-pill fw-semibold"
+                class="btn sorting-button-packages w-100 h-100 d-flex align-items-center justify-content-center px-2 px-sm-3 py-2 rounded-pill fw-semibold"
+                data-filter="lainnya"
                 aria-pressed="false"
               >
                 Lainnya
@@ -542,14 +547,18 @@
                   <div
                     class="col-sm-5 card-package-img position-relative overflow-hidden"
                   >
-                    <span
-                      class="span-category-place position-absolute top-0 start-0 m-3 rounded-pill px-3 py-1 fw-semibold"
-                    ></span>
-                    <span
-                      class="badge-terlaris d-none position-absolute top-0 end-0 m-3 rounded-pill px-3 py-1 fw-semibold text-white"
+                    <div
+                      class="package-img-badges position-absolute top-0 start-0 end-0 p-2 p-md-3 d-flex flex-wrap justify-content-between align-items-start gap-2"
                     >
-                      <i class="fa-solid fa-fire me-1"></i> Terlaris
-                    </span>
+                      <span
+                        class="span-category-place rounded-pill px-3 py-1 fw-semibold"
+                      ></span>
+                      <span
+                        class="badge-terlaris d-none rounded-pill px-3 py-1 fw-semibold text-white"
+                      >
+                        <i class="fa-solid fa-fire me-1"></i> Terlaris
+                      </span>
+                    </div>
                     <img class="w-100 h-100 object-fit-cover" />
                   </div>
                   <div

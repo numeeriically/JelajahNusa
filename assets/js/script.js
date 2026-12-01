@@ -101,6 +101,7 @@ const dataPackBox = [
     {
         id: "1",
         articleCategory: "4 Hari 3 Malam",
+        articleGenres: ["pantai", "lainnya"],
         articleTitle: "Bali Escape",
         articleText: "Ubud, Uluwatu, dan sunset di Tanah Lot.",
         articlePrice: "2450000",
@@ -111,6 +112,7 @@ const dataPackBox = [
     {
         id: "2",
         articleCategory: "2 Hari 1 Malam",
+        articleGenres: ["gunung", "sabana"],
         articleTitle: "Bromo Sunrise Trip",
         articleText: "Penanjakan, lautan pasir, dan Savana.",
         articlePrice: "1350000",
@@ -121,6 +123,7 @@ const dataPackBox = [
     {
         id: "3",
         articleCategory: "5 Hari 4 Malam",
+        articleGenres: ["pantai"],
         articleTitle: "Raja Ampat Discovery",
         articleText: "Island hopping, snorkeling, dan Wayag.",
         articlePrice: "5750000",
@@ -131,13 +134,15 @@ const dataPackBox = [
     {
         id: "4",
         articleCategory: "3 Hari 2 Malam",
+        articleGenres: ["pantai", "sabana"],
         articleTitle: "Labuan Bajo Explorer",
         articleText: "Pulau Padar, Komodo, dan Pink Beach.",
         articlePrice: "3950000",
         articleRating: "4.8",
         isBestSeller: false,
         articleImage: "assets/images/hero-div-slide-image4.jpg"
-    }
+    },
+    
 ]
 
 const formatIDR = (price) =>
@@ -184,8 +189,9 @@ if (destinationSection && templateCard) {
 }
 
 if (packageSection && templateCard2) {
-    dataPackBox.forEach(({ articleCategory, articleText, articleTitle, articlePrice, articleRating, isBestSeller, articleImage }, index) => {
+    dataPackBox.forEach(({ articleCategory, articleGenres, articleText, articleTitle, articlePrice, articleRating, isBestSeller, articleImage }, index) => {
         const packageCard = index === 0 ? templateCard2 : templateCard2.cloneNode(true);
+        packageCard.dataset.genres = articleGenres.join(",");
 
         const img = packageCard.querySelector(".card-package-img img");
         if (img && articleImage) {
@@ -226,8 +232,23 @@ if (packageSection && templateCard2) {
     });
 }
 
-// Package Sorting Button Active Indicator
+// Package Sorting & Filter Kategori
 const sortingButtons = document.querySelectorAll(".sorting-button-packages");
+
+function filterPackages(selectedFilter) {
+    const cards = document.querySelectorAll(".package-card-col");
+    cards.forEach((card) => {
+        const genres = (card.dataset.genres || "").split(",");
+        const matches = selectedFilter === "all" || genres.includes(selectedFilter);
+        card.classList.toggle("d-none", !matches);
+        if (matches) {
+            card.classList.add("aos-animate");
+        }
+    });
+    if (window.AOS) {
+        AOS.refresh();
+    }
+}
 
 sortingButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -237,6 +258,7 @@ sortingButtons.forEach((button) => {
         });
         button.classList.add("active");
         button.setAttribute("aria-pressed", "true");
+        filterPackages(button.dataset.filter || "all");
     });
 });
 
@@ -351,6 +373,7 @@ const dataPaket = {
         deskripsi: "Pulau Padar, Komodo, dan Pink Beach.",
         foto: "assets/images/hero-div-slide-image4.jpg",
     },
+    
 };
 
 // Format tanggal lokal YYYY-MM-DD untuk atribut min input date
