@@ -177,6 +177,8 @@ if (destinationSection && templateCard) {
             }
         }
 
+        articleCard.setAttribute("data-aos-delay", String(index * 80));
+
         if (index > 0) destinationSection.appendChild(articleCard);
     });
 }
@@ -211,7 +213,14 @@ if (packageSection && templateCard2) {
             if (ratingEl && articleRating) {
                 ratingEl.innerHTML = `<i class="fa-solid fa-star text-warning me-1"></i>${articleRating}`;
             }
+
+            const detailBtn = content.querySelector(".btn-package-detail");
+            if (detailBtn) {
+                detailBtn.dataset.paket = articleTitle;
+            }
         }
+
+        packageCard.setAttribute("data-aos-delay", String(index * 80));
 
         if (index > 0) packageSection.appendChild(packageCard);
     });
@@ -284,107 +293,292 @@ if (contactForm) {
 }
 
 // ============================================================================================ //
+// Popout Form Pemesanan, Live Preview, Validasi & Invoice
 
-// Making function for detail packet
+const allSection = document.querySelector(".all-section");
+const formPaymentModal = document.getElementById("formPaymentModal");
+const tutupFormBooking = document.getElementById("tutupFormBooking");
+const tombolTutupInvoice = document.getElementById("tombolTutupInvoice");
 
 const inputNama = document.getElementById("nama");
+const inputKontak = document.getElementById("kontak");
 const inputPaket = document.getElementById("paket");
 const inputJumlah = document.getElementById("jumlah");
 const inputBerangkat = document.getElementById("berangkat");
+
 const bagianForm = document.getElementById("bagianForm");
 const formBooking = document.getElementById("formBooking");
 const bagianInvoice = document.getElementById("bagianInvoice");
 const pesanError = document.getElementById("pesanError");
-
-// Data paket wisata!
-const dataPaket = {
-    "Bali Escape" : { durasi : "3 Hari 2 Malam", malam: 2, harga: 2450000},
-    "Bromo Sunrise Trip" : { durasi : "2 Hari 1 Malam", malam: 1, harga: 1350000},
-    "Raja Ampat Discovery" : { durasi : "4 Hari 3 Malam", malam: 3, harga: 5750000},
-    "Labuan Bajo Explorer" : { durasi : "3 Hari 2 Malam", malam: 2, harga: 3500000},
-}
-
-
-// Mengubah tanggal (objek Date) menjadi teks "20 November 2026"
-function formatTanggal(tanggal) {
-  return tanggal.toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
-}
-
-formBooking.addEventListener("submit", function(event){
-    // Mencegah halaman reload.
-    event.preventDefault();
-
-    const nama = inputNama.value;
-    const paket = inputPaket.value;
-    const jumlah = Number(inputJumlah.value);
-    const berangkat = inputBerangkat.value;
-    const tglBerangkat = new Date(berangkat);
-    const hariIni = new Date();
-    hariIni.setHours(0, 0, 0, 0);
-    const daftarError = [];
-    // Tidak boleh kosong, min 3 karakter
-    if (nama === "") {
-        daftarError.push("Nama pemesan wajib diisi!")
-    } else if (nama.length < 3){
-        daftarError.push("Nama pemesan minimal 3!")
-    } else pesanError.classList.add("d-none");
-
-    // push: digunakan untuk menambahkan data ke dalam array
-
-    // 2. paket tidak boleh kosong
-    if (paket === "") {
-        daftarError.push("Wajib memilih salah satu paket!")
-    } else pesanError.classList.add("d-none");
-
-    // 3. jumlah orang tidak boleh kosong
-    if (inputJumlah.value === "") {
-        daftarError.push("Jumlah orang wajib diisi.")
-    } else if (jumlah < 1) {
-        daftarError.push("Jumlah orang harus bilangan bulat, minimal 1!")
-    } else if (jumlah > 20 ) {
-        daftarError.push("Jumlah orang tidak boleh lebih dari 20.")
-    } else pesanError.classList.add("d-none")
-
-    if (berangkat === "") {
-        daftarError.push("Wajib mengisi jadwal berangkat!")
-    } else if (tglBerangkat < hariIni) {
-        daftarError.push("Jadwal keberangkatan tidak valid.")
-    }
-
-    // jumlah orang < 1 ; jumlah orang minimal 1
-    // jumlah orang > 20 ; jumlah orang maksimal 20
-
-    // error di-tampilkan
-    if(daftarError.length > 0){
-        pesanError.innerHTML = daftarError.join("<br>");
-        pesanError.classList.remove("d-none");
-        return; //berhenti disini, dan invoicek ditampilkan
-    }
-
-    const detail = dataPaket[paket];
-    const total = detail.harga * jumlah;
-    document.getElementById("outNama").textContent = nama;
-    document.getElementById("outPaket").textContent = paket;
-    document.getElementById("outBerangkat").textContent = formatTanggal(tglBerangkat);
-    document.getElementById("outDurasi").textContent = detail.durasi;
-    document.getElementById("outPeserta").textContent = jumlah;
-    document.getElementById("outHarga").textContent = formatIDR(detail.harga);
-    document.getElementById("outTotal").textContent = formatIDR(total);
-    bagianForm.classList.add("d-none");
-    pesanError.classList.add("d-none");
-    bagianInvoice.classList.remove("d-none");
-});
-
 const returnButton = document.getElementById("tombolKembali");
 
-returnButton.addEventListener("click", function () {
+// Elemen Panel Kiri (Live Preview & Ringkasan Trip)
+const panelKiriBg = document.getElementById("panelKiriBg");
+const panelAwal = document.getElementById("panelAwal");
+const panelPreview = document.getElementById("panelPreview");
+const panelInvoice = document.getElementById("panelInvoice");
+const previewDurasi = document.getElementById("previewDurasi");
+const previewJudul = document.getElementById("previewJudul");
+const previewDeskripsi = document.getElementById("previewDeskripsi");
+const previewRincian = document.getElementById("previewRincian");
+const previewTotal = document.getElementById("previewTotal");
+const invoicePreviewJudul = document.getElementById("invoicePreviewJudul");
+
+// Data paket wisata (sinkron dengan dataPackBox di halaman utama)
+const fotoDefaultPanel = "assets/images/hero-div-slide-image1.jpg";
+const dataPaket = {
+    "Bali Escape": {
+        durasi: "4 Hari 3 Malam",
+        harga: 2450000,
+        deskripsi: "Ubud, Uluwatu, dan sunset di Tanah Lot.",
+        foto: "assets/images/hero-div-slide-image1.jpg",
+    },
+    "Bromo Sunrise Trip": {
+        durasi: "2 Hari 1 Malam",
+        harga: 1350000,
+        deskripsi: "Penanjakan, lautan pasir, dan Savana.",
+        foto: "assets/images/hero-div-slide-image2.jpg",
+    },
+    "Raja Ampat Discovery": {
+        durasi: "5 Hari 4 Malam",
+        harga: 5750000,
+        deskripsi: "Island hopping, snorkeling, dan Wayag.",
+        foto: "assets/images/hero-div-slide-image3.jpg",
+    },
+    "Labuan Bajo Explorer": {
+        durasi: "3 Hari 2 Malam",
+        harga: 3950000,
+        deskripsi: "Pulau Padar, Komodo, dan Pink Beach.",
+        foto: "assets/images/hero-div-slide-image4.jpg",
+    },
+};
+
+// Format tanggal lokal YYYY-MM-DD untuk atribut min input date
+function getTodayISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+}
+
+if (inputBerangkat) {
+    inputBerangkat.min = getTodayISO();
+}
+
+// Mengubah string "YYYY-MM-DD" atau objek Date menjadi teks "30 November 2026"
+function formatTanggal(tanggal) {
+    const dateObj =
+        typeof tanggal === "string"
+            ? new Date(`${tanggal}T00:00:00`)
+            : tanggal;
+    return dateObj.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+    });
+}
+
+// Ganti foto panel kiri dengan efek fade-in halus
+function setFotoPanelKiri(fotoUrl) {
+    if (!panelKiriBg) return;
+    panelKiriBg.style.backgroundImage = `url("${fotoUrl}")`;
+    panelKiriBg.classList.remove("fade-in");
+    void panelKiriBg.offsetWidth;
+    panelKiriBg.classList.add("fade-in");
+}
+
+// Update panel kiri & estimasi harga secara real-time saat memilih paket atau mengisi jumlah peserta
+function updatePanelKiri(mode = "form") {
+    const paketDipilih = inputPaket ? inputPaket.value : "";
+    const detail = dataPaket[paketDipilih];
+
+    if (mode === "invoice" && detail) {
+        setFotoPanelKiri(detail.foto);
+        panelAwal.classList.add("d-none");
+        panelPreview.classList.add("d-none");
+        panelInvoice.classList.remove("d-none");
+        if (invoicePreviewJudul) {
+            invoicePreviewJudul.textContent = `${paketDipilih} (${detail.durasi})`;
+        }
+        return;
+    }
+
+    panelInvoice.classList.add("d-none");
+
+    if (!detail) {
+        setFotoPanelKiri(fotoDefaultPanel);
+        panelAwal.classList.remove("d-none");
+        panelPreview.classList.add("d-none");
+        return;
+    }
+
+    setFotoPanelKiri(detail.foto);
+    panelAwal.classList.add("d-none");
+    panelPreview.classList.remove("d-none");
+
+    previewDurasi.textContent = detail.durasi;
+    previewJudul.textContent = paketDipilih;
+    previewDeskripsi.textContent = detail.deskripsi;
+
+    const jumlahOrang = Math.max(1, Number(inputJumlah?.value) || 1);
+    previewRincian.textContent = `${jumlahOrang} orang × ${formatIDR(detail.harga)}`;
+    previewTotal.textContent = formatIDR(detail.harga * jumlahOrang);
+}
+
+// Buka & tutup popout form pemesanan
+function bukaFormBooking(namaPaket = "") {
+    if (!formPaymentModal) return;
+
+    if (namaPaket && inputPaket && dataPaket[namaPaket]) {
+        inputPaket.value = namaPaket;
+    }
+
     bagianForm.classList.remove("d-none");
     bagianInvoice.classList.add("d-none");
+    pesanError.classList.add("d-none");
+    updatePanelKiri("form");
+
+    formPaymentModal.classList.remove("d-none");
+    if (allSection) allSection.classList.add("site-blurred");
+    document.body.style.overflow = "hidden";
+}
+
+function tutupModalBooking() {
+    if (!formPaymentModal) return;
+    formPaymentModal.classList.add("d-none");
+    if (allSection) allSection.classList.remove("site-blurred");
+    document.body.style.overflow = "";
+}
+
+// Pasang listener ke setiap tombol "Detail Paket"
+document.querySelectorAll(".btn-package-detail").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        bukaFormBooking(btn.dataset.paket || "");
+    });
 });
+
+if (tutupFormBooking) tutupFormBooking.addEventListener("click", tutupModalBooking);
+if (tombolTutupInvoice) tombolTutupInvoice.addEventListener("click", tutupModalBooking);
+
+if (formPaymentModal) {
+    formPaymentModal.addEventListener("click", (event) => {
+        if (event.target === formPaymentModal) {
+            tutupModalBooking();
+        }
+    });
+}
+
+document.addEventListener("keydown", (event) => {
+    if (
+        event.key === "Escape" &&
+        formPaymentModal &&
+        !formPaymentModal.classList.contains("d-none")
+    ) {
+        tutupModalBooking();
+    }
+});
+
+if (inputPaket) {
+    inputPaket.addEventListener("change", () => updatePanelKiri("form"));
+}
+if (inputJumlah) {
+    inputJumlah.addEventListener("input", () => updatePanelKiri("form"));
+}
+
+// Nomor invoice otomatis (#JN-YYYYMMDD-XX)
+let urutanInvoice = 1;
+function buatNomorInvoice() {
+    const tgl = getTodayISO().replace(/-/g, "");
+    const kode = String(urutanInvoice++).padStart(2, "0");
+    return `#JN-${tgl}-${kode}`;
+}
+
+if (formBooking) {
+    formBooking.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const nama = inputNama.value.trim();
+        const kontak = inputKontak.value.trim();
+        const paket = inputPaket.value;
+        const jumlahRaw = inputJumlah.value.trim();
+        const jumlah = Number(jumlahRaw);
+        const berangkat = inputBerangkat.value;
+        const hariIniStr = getTodayISO();
+
+        const daftarError = [];
+
+        if (nama === "") {
+            daftarError.push("Nama pemesan wajib diisi!");
+        } else if (nama.length < 3) {
+            daftarError.push("Nama pemesan minimal 3 karakter!");
+        }
+
+        const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(kontak);
+        const isPhoneValid = /^[0-9+\-\s()]{8,18}$/.test(kontak);
+        if (kontak === "") {
+            daftarError.push("No. WhatsApp atau Email wajib diisi!");
+        } else if (!isEmailValid && !isPhoneValid) {
+            daftarError.push("Masukkan No. WhatsApp (minimal 8 digit) atau Email yang valid!");
+        }
+
+        if (paket === "" || !dataPaket[paket]) {
+            daftarError.push("Wajib memilih salah satu paket!");
+        }
+
+        if (jumlahRaw === "") {
+            daftarError.push("Jumlah orang wajib diisi!");
+        } else if (!Number.isInteger(jumlah) || jumlah < 1) {
+            daftarError.push("Jumlah orang harus bilangan bulat, minimal 1!");
+        } else if (jumlah > 20) {
+            daftarError.push("Jumlah orang tidak boleh lebih dari 20!");
+        }
+
+        const tahunBerangkat = berangkat ? Number(berangkat.split("-")[0]) : 0;
+        const tahunMaks = new Date().getFullYear() + 5;
+        if (berangkat === "") {
+            daftarError.push("Wajib mengisi tanggal berangkat!");
+        } else if (berangkat < hariIniStr || tahunBerangkat > tahunMaks) {
+            daftarError.push("Tanggal keberangkatan tidak valid!");
+        }
+
+        if (daftarError.length > 0) {
+            pesanError.innerHTML = daftarError.join("<br>");
+            pesanError.classList.remove("d-none");
+            return;
+        }
+
+        const detail = dataPaket[paket];
+        const total = detail.harga * jumlah;
+
+        document.getElementById("outInvoiceNo").textContent = buatNomorInvoice();
+        document.getElementById("outTglPesan").textContent = formatTanggal(new Date());
+        document.getElementById("outNama").textContent = nama;
+        document.getElementById("outKontak").textContent = kontak;
+        document.getElementById("outPaket").textContent = paket;
+        document.getElementById("outBerangkat").textContent = formatTanggal(berangkat);
+        document.getElementById("outDurasi").textContent = detail.durasi;
+        document.getElementById("outPeserta").textContent = `${jumlah} orang`;
+        document.getElementById("outHarga").textContent = formatIDR(detail.harga);
+        document.getElementById("outTotal").textContent = formatIDR(total);
+
+        pesanError.classList.add("d-none");
+        bagianForm.classList.add("d-none");
+        bagianInvoice.classList.remove("d-none");
+        updatePanelKiri("invoice");
+    });
+}
+
+if (returnButton) {
+    returnButton.addEventListener("click", function () {
+        bagianForm.classList.remove("d-none");
+        bagianInvoice.classList.add("d-none");
+        updatePanelKiri("form");
+    });
+}
+
+// Inisialisasi tampilan awal panel kiri
+updatePanelKiri("form");
 
 
 const heroSearchForm = document.getElementById("heroSearchForm");
@@ -405,5 +599,14 @@ if (heroSearchForm) {
         if (packagesTarget) {
             packagesTarget.scrollIntoView({ behavior: "smooth" });
         }
+    });
+}
+
+if (window.AOS) {
+    AOS.init({
+        duration: 700,
+        easing: "ease-out-cubic",
+        once: true,
+        offset: 80,
     });
 }

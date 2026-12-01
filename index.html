@@ -19,179 +19,26 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
     />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
     />
     <link rel="stylesheet" href="assets/css/style.css" />
+
     <!-- Linking  -->
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
       crossorigin="anonymous"
     ></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
     <script src="assets/js/script.js" defer></script>
     <title>JelajahNusa.id</title>
   </head>
   <body>
-    <div class="align-middle d-none">
-      <main class="container">
-        <div class="kartu-utama row g-0">
-          <!-- kiri-->
-          <aside class="col-lg-5 panel-kiri">
-            <p class="nama-brand">Jelajah Nusantara</p>
-            <h1 class="judul-panel">
-              Liburan seru ke destinasi favorit Indonesia.
-            </h1>
-            <p class="teks-panel">
-              Pilih paket, isi data, dan pesananmu langsung tercatat.
-            </p>
-
-            <ul class="daftar-fasilitas">
-              <li>
-                <i class="bi bi-geo-alt"></i> Bali, Bromo, Raja Ampat, Labuan
-                Bajo
-              </li>
-              <li><i class="bi bi-people"></i> Pemandu wisata berpengalaman</li>
-              <li>
-                <i class="bi bi-camera"></i> Spot foto terbaik di setiap
-                destinasi
-              </li>
-              <li>
-                <i class="bi bi-wallet2"></i> Harga jelas, tanpa biaya
-                tersembunyi
-              </li>
-            </ul>
-          </aside>
-
-          <!-- ========== form dan invoice ========== -->
-          <div class="col-lg-7 panel-kanan">
-            <!-- ===== BAGIAN 1: FORM ===== -->
-            <section id="bagianForm">
-              <h2 class="judul-bagian">Data pemesan</h2>
-              <p class="sub">
-                Lengkapi data berikut untuk memesan paket wisata.
-              </p>
-
-              <!-- novalidate = matikan popup bawaan browser, error ditampilkan lewat JavaScript -->
-              <form id="formBooking" novalidate>
-                <div class="mb-3">
-                  <label for="nama" class="form-label">Nama pemesan</label>
-                  <input
-                    type="text"
-                    id="nama"
-                    class="form-control"
-                    placeholder="Contoh: Budi Santoso"
-                    required
-                  />
-                </div>
-
-                <div class="mb-3">
-                  <label for="paket" class="form-label">Pilihan paket</label>
-                  <select id="paket" class="form-select">
-                    <option value="">-- Pilih paket --</option>
-                    <option value="Bali Escape">
-                      Bali Escape - 3 Hari 2 Malam - Rp 2.450.000
-                    </option>
-                    <option value="Bromo Sunrise Trip">
-                      Bromo Sunrise Trip - 2 Hari 1 Malam - Rp 1.350.000
-                    </option>
-                    <option value="Raja Ampat Discovery">
-                      Raja Ampat Discovery - 4 Hari 3 Malam - Rp 5.750.000
-                    </option>
-                    <option value="Labuan Bajo Explorer">
-                      Labuan Bajo Explorer - 3 Hari 2 Malam - Rp 3.500.000
-                    </option>
-                  </select>
-                </div>
-
-                <div class="row mb-3">
-                  <div class="col-6">
-                    <label for="jumlah" class="form-label">Jumlah orang</label>
-                    <input
-                      type="number"
-                      id="jumlah"
-                      class="form-control"
-                      placeholder="Contoh: 3"
-                      min="1"
-                      max="20"
-                      required
-                    />
-                  </div>
-                  <div class="col-6">
-                    <label for="berangkat" class="form-label"
-                      >Tanggal berangkat</label
-                    >
-                    <input
-                      type="date"
-                      id="berangkat"
-                      class="form-control"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div id="pesanError" class="alert alert-danger d-none"></div>
-
-                <button type="submit" class="btn btn-villa w-100">
-                  Pesan Sekarang
-                </button>
-              </form>
-            </section>
-
-            <!-- ===== BAGIAN 2: INVOICE (awalnya disembunyikan dengan d-none) ===== -->
-            <section id="bagianInvoice" class="d-none">
-              <div
-                class="d-flex justify-content-between align-items-start mb-1"
-              >
-                <h2 class="judul-bagian mb-0">Invoice Booking</h2>
-                <span class="badge-status"
-                  ><i class="bi bi-check-circle-fill"></i> Terkonfirmasi</span
-                >
-              </div>
-              <p class="sub">Terima kasih, pesananmu sudah kami catat.</p>
-
-              <div class="ringkasan">
-                Atas nama <strong id="outNama"></strong> sudah booking paket
-                <strong id="outPaket"></strong>, berangkat tanggal
-                <strong id="outBerangkat"></strong>
-              </div>
-
-              <table class="table tabel-invoice">
-                <tbody>
-                  <tr>
-                    <td>Durasi</td>
-                    <td class="text-end" id="outDurasi"></td>
-                  </tr>
-                  <tr>
-                    <td>Jumlah peserta</td>
-                    <td class="text-end" id="outPeserta"></td>
-                  </tr>
-                  <tr>
-                    <td>Harga per orang</td>
-                    <td class="text-end" id="outHarga"></td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div class="kotak-total">
-                <span>Total bayar</span>
-                <strong id="outTotal"></strong>
-              </div>
-
-              <button
-                type="button"
-                id="tombolKembali"
-                class="btn btn-outline-villa w-100"
-              >
-                Booking Lagi
-              </button>
-            </section>
-          </div>
-        </div>
-      </main>
-    </div>
+    
     <div class="all-section">
       <nav
         class="container navbar fixed-top navbar-expand-lg py-2 px-5 mt-4 rounded-5 fw-semibold"
@@ -216,7 +63,9 @@
           <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
               <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#hero-sect">Beranda</a>
+                <a class="nav-link active" aria-current="page" href="#hero-sect"
+                  >Beranda</a
+                >
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#about-section">Tentang Kami</a>
@@ -238,11 +87,16 @@
         class="hero-section d-flex flex-column justify-content-center overflow-hidden"
         id="hero-sect"
       >
-        <div class="hero-content container fw-semibold" id="hero-section">
+        <div
+          class="hero-content container fw-semibold"
+          id="hero-section"
+          data-aos="fade-up"
+        >
           <span
             class="hero-badge badge rounded-pill px-3 py-2 mb-3 fw-semibold d-inline-flex align-items-center gap-2"
           >
-            <i class="fa-solid fa-star text-warning"></i> #1 Partner Wisata Nusantara
+            <i class="fa-solid fa-star text-warning"></i> #1 Partner Wisata
+            Nusantara
           </span>
           <h1 class="hero-title text-start fw-bold mb-3">
             Jelajahi Keindahan Indonesia Bersama
@@ -266,7 +120,9 @@
               >Lihat Paket</a
             >
           </div>
-          <div class="hero-trust d-flex flex-wrap align-items-center gap-3 gap-md-4 mt-4 fw-normal small">
+          <div
+            class="hero-trust d-flex flex-wrap align-items-center gap-3 gap-md-4 mt-4 fw-normal small"
+          >
             <span>
               <i class="fa-solid fa-star text-warning me-1"></i>
               <strong>4.9/5</strong> dari 1.200+ Traveler
@@ -275,50 +131,6 @@
               <i class="fa-solid fa-map-location-dot text-info me-1"></i>
               <strong>50+</strong> Destinasi Eksotis
             </span>
-          </div>
-
-          <div class="hero-search-card bg-white text-dark rounded-4 shadow-lg p-3 p-md-4 mt-4 mt-lg-5">
-            <form id="heroSearchForm" class="row g-2 g-md-3 align-items-end">
-              <div class="col-12 col-md-4">
-                <label for="heroDestinasi" class="form-label small fw-semibold text-secondary mb-1">
-                  <i class="fa-solid fa-location-dot text-info me-1"></i> Destinasi
-                </label>
-                <select id="heroDestinasi" class="form-select bg-body-tertiary">
-                  <option value="">Semua Destinasi</option>
-                  <option value="Bali Escape">Bali</option>
-                  <option value="Raja Ampat Discovery">Raja Ampat</option>
-                  <option value="Bromo Sunrise Trip">Bromo</option>
-                  <option value="Labuan Bajo Explorer">Labuan Bajo</option>
-                </select>
-              </div>
-              <div class="col-6 col-md-3">
-                <label for="heroTanggal" class="form-label small fw-semibold text-secondary mb-1">
-                  <i class="fa-regular fa-calendar text-info me-1"></i> Tanggal
-                </label>
-                <input type="date" id="heroTanggal" class="form-control bg-body-tertiary" />
-              </div>
-              <div class="col-6 col-md-3">
-                <label for="heroPeserta" class="form-label small fw-semibold text-secondary mb-1">
-                  <i class="fa-solid fa-user-group text-info me-1"></i> Jumlah Orang
-                </label>
-                <input
-                  type="number"
-                  id="heroPeserta"
-                  class="form-control bg-body-tertiary"
-                  min="1"
-                  max="20"
-                  placeholder="2 Orang"
-                />
-              </div>
-              <div class="col-12 col-md-2">
-                <button
-                  type="submit"
-                  class="btn btn-hero-search w-100 py-2 rounded-3 fw-semibold text-white"
-                >
-                  <i class="fa-solid fa-magnifying-glass me-1"></i> Cari
-                </button>
-              </div>
-            </form>
           </div>
         </div>
         <div class="swiper">
@@ -368,7 +180,10 @@
         <div class="container pt-3 pt-md-4">
           <div class="box-grid row g-4 g-lg-5 align-items-stretch">
             <div class="col-lg-6">
-              <div class="about-gallery-wrapper position-relative h-100">
+              <div
+                class="about-gallery-wrapper position-relative h-100"
+                data-aos="fade-up"
+              >
                 <div class="about-grid row g-3 h-100">
                   <div class="col-md-6">
                     <button
@@ -382,10 +197,16 @@
                         class="bento-img w-100 h-100 object-fit-cover"
                         alt="Raja Ampat"
                       />
-                      <span class="bento-expand-icon rounded-circle d-inline-flex align-items-center justify-content-center">
-                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      <span
+                        class="bento-expand-icon rounded-circle d-inline-flex align-items-center justify-content-center"
+                      >
+                        <i
+                          class="fa-solid fa-up-right-and-down-left-from-center"
+                        ></i>
                       </span>
-                      <span class="bento-location-badge rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1">
+                      <span
+                        class="bento-location-badge rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1"
+                      >
                         <i class="fa-solid fa-location-dot"></i> Raja Ampat
                       </span>
                     </button>
@@ -402,10 +223,16 @@
                         class="bento-img w-100 h-100 object-fit-cover"
                         alt="Gunung Bromo"
                       />
-                      <span class="bento-expand-icon rounded-circle d-inline-flex align-items-center justify-content-center">
-                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      <span
+                        class="bento-expand-icon rounded-circle d-inline-flex align-items-center justify-content-center"
+                      >
+                        <i
+                          class="fa-solid fa-up-right-and-down-left-from-center"
+                        ></i>
                       </span>
-                      <span class="bento-location-badge rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1">
+                      <span
+                        class="bento-location-badge rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1"
+                      >
                         <i class="fa-solid fa-location-dot"></i> Bromo
                       </span>
                     </button>
@@ -420,17 +247,27 @@
                         class="bento-img w-100 h-100 object-fit-cover"
                         alt="Pulau Bali"
                       />
-                      <span class="bento-expand-icon rounded-circle d-inline-flex align-items-center justify-content-center">
-                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                      <span
+                        class="bento-expand-icon rounded-circle d-inline-flex align-items-center justify-content-center"
+                      >
+                        <i
+                          class="fa-solid fa-up-right-and-down-left-from-center"
+                        ></i>
                       </span>
-                      <span class="bento-location-badge rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1">
+                      <span
+                        class="bento-location-badge rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1"
+                      >
                         <i class="fa-solid fa-location-dot"></i> Bali
                       </span>
                     </button>
                   </div>
                 </div>
-                <div class="about-stat-badge bg-white rounded-4 shadow px-3 py-2 d-none d-sm-flex align-items-center gap-2">
-                  <span class="fw-bold fs-3 lh-1" style="color: #ffa500">5+</span>
+                <div
+                  class="about-stat-badge bg-white rounded-4 shadow px-3 py-2 d-none d-sm-flex align-items-center gap-2"
+                >
+                  <span class="fw-bold fs-3 lh-1" style="color: #03b3d7"
+                    >5+</span
+                  >
                   <span class="small fw-semibold lh-sm" style="color: #193652">
                     Tahun<br />Pengalaman
                   </span>
@@ -440,9 +277,13 @@
             <div
               class="about-info col-lg-6 d-flex flex-column justify-content-center"
               id="about-info"
+              data-aos="fade-up"
+              data-aos-delay="100"
             >
               <div class="about-info-content">
-                <span class="tagline-about text-uppercase fw-semibold d-inline-block mb-2">
+                <span
+                  class="tagline-about text-uppercase fw-semibold d-inline-block mb-2"
+                >
                   TENTANG KAMI
                 </span>
                 <h2 class="about-title fw-bold mb-3" style="color: #193652">
@@ -459,11 +300,16 @@
                   <li
                     class="quality-ab d-flex align-items-start gap-3 shadow-sm p-3 bg-white rounded-4"
                   >
-                    <span class="customicon-ab flex-shrink-0 rounded-circle d-inline-flex align-items-center justify-content-center">
+                    <span
+                      class="customicon-ab flex-shrink-0 rounded-circle d-inline-flex align-items-center justify-content-center"
+                    >
                       <i class="fa-solid fa-location-dot"></i>
                     </span>
                     <div class="quality-ab-txt">
-                      <h3 class="title-quality fw-bold fs-5 mb-1" style="color: #193652">
+                      <h3
+                        class="title-quality fw-bold fs-5 mb-1"
+                        style="color: #193652"
+                      >
                         Pemandu Lokal
                       </h3>
                       <p class="text-quality text-secondary mb-0">
@@ -474,11 +320,16 @@
                   <li
                     class="quality-ab d-flex align-items-start gap-3 shadow-sm p-3 bg-white rounded-4"
                   >
-                    <span class="customicon-ab flex-shrink-0 rounded-circle d-inline-flex align-items-center justify-content-center">
+                    <span
+                      class="customicon-ab flex-shrink-0 rounded-circle d-inline-flex align-items-center justify-content-center"
+                    >
                       <i class="fa-solid fa-shield"></i>
                     </span>
                     <div class="quality-ab-txt">
-                      <h3 class="title-quality fw-bold fs-5 mb-1" style="color: #193652">
+                      <h3
+                        class="title-quality fw-bold fs-5 mb-1"
+                        style="color: #193652"
+                      >
                         Aman & Terpercaya
                       </h3>
                       <p class="text-quality text-secondary mb-0">
@@ -489,11 +340,16 @@
                   <li
                     class="quality-ab d-flex align-items-start gap-3 shadow-sm p-3 bg-white rounded-4"
                   >
-                    <span class="customicon-ab flex-shrink-0 rounded-circle d-inline-flex align-items-center justify-content-center">
+                    <span
+                      class="customicon-ab flex-shrink-0 rounded-circle d-inline-flex align-items-center justify-content-center"
+                    >
                       <i class="fa-regular fa-clock"></i>
                     </span>
                     <div class="quality-ab-txt">
-                      <h3 class="title-quality fw-bold fs-5 mb-1" style="color: #193652">
+                      <h3
+                        class="title-quality fw-bold fs-5 mb-1"
+                        style="color: #193652"
+                      >
                         Fleksibel
                       </h3>
                       <p class="text-quality text-secondary mb-0">
@@ -517,9 +373,15 @@
         aria-hidden="true"
       >
         <div class="modal-dialog modal-dialog-centered modal-lg">
-          <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+          <div
+            class="modal-content border-0 rounded-4 overflow-hidden shadow-lg"
+          >
             <div class="modal-header border-0 pb-0">
-              <h5 class="modal-title fw-bold" id="aboutLightboxTitle" style="color: #193652">
+              <h5
+                class="modal-title fw-bold"
+                id="aboutLightboxTitle"
+                style="color: #193652"
+              >
                 Galeri Nusantara
               </h5>
               <button
@@ -543,7 +405,7 @@
 
       <section class="destination-section py-5" id="destinations">
         <div class="container">
-          <div class="section-title text-center mb-5">
+          <div class="section-title text-center mb-5" data-aos="fade-up">
             <span
               class="section-category fw-semibold text-uppercase d-inline-block mb-2"
               style="color: #0288a2"
@@ -562,7 +424,7 @@
           <div
             class="card-flex row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-md-4"
           >
-            <div class="col destination-card-col">
+            <div class="col destination-card-col" data-aos="fade-up">
               <div
                 class="destination-card h-100 d-flex flex-column bg-white rounded-4 shadow-sm border overflow-hidden position-relative"
               >
@@ -579,9 +441,7 @@
                 >
                   <span class="destination-meta small fw-semibold mb-1"></span>
                   <h3 class="destination-card-title fw-bold mb-2"></h3>
-                  <p
-                    class="destination-card-text flex-grow-1 mb-3"
-                  ></p>
+                  <p class="destination-card-text flex-grow-1 mb-3"></p>
                   <a
                     href="destinasi.html"
                     class="detail-card-destination stretched-link text-decoration-none fw-semibold mt-auto d-inline-flex align-items-center gap-2"
@@ -591,7 +451,7 @@
               </div>
             </div>
           </div>
-          <div class="text-center mt-4 mt-md-5">
+          <div class="text-center mt-4 mt-md-5" data-aos="fade-up">
             <a
               href="destinasi.html"
               class="btn btn-outline-destinations px-4 py-2 rounded-pill fw-semibold d-inline-flex align-items-center gap-2"
@@ -604,7 +464,7 @@
 
       <section class="package-section py-5" id="packages">
         <div class="container">
-          <div class="section-title text-center mb-4">
+          <div class="section-title text-center mb-4" data-aos="fade-up">
             <span
               class="section-category fw-semibold text-uppercase d-inline-block mb-2"
               style="color: #0288a2"
@@ -625,6 +485,7 @@
             class="p-card-sorting row row-cols-3 row-cols-sm-auto justify-content-center g-2 mb-4 mb-md-5"
             role="group"
             aria-label="Filter paket wisata"
+            data-aos="fade-up"
           >
             <div class="col">
               <button
@@ -673,7 +534,7 @@
             </div>
           </div>
           <div class="card-flex row row-cols-1 row-cols-lg-2 g-4">
-            <div class="col package-card-col">
+            <div class="col package-card-col" data-aos="fade-up">
               <div
                 class="package-card h-100 bg-white rounded-4 shadow-sm border overflow-hidden"
               >
@@ -703,9 +564,7 @@
                       ></span>
                     </div>
                     <p class="package-card-text mb-3"></p>
-                    <div
-                      class="package-inclusions d-flex flex-wrap gap-2 mb-3"
-                    >
+                    <div class="package-inclusions d-flex flex-wrap gap-2 mb-3">
                       <span class="inclusion-pill rounded-pill px-2 py-1 small">
                         <i class="fa-solid fa-hotel me-1"></i>Hotel
                       </span>
@@ -723,11 +582,14 @@
                       class="package-transaction border-top pt-3 mt-auto d-flex flex-wrap align-items-center justify-content-between gap-3"
                     >
                       <div>
-                        <span class="d-block text-secondary" style="font-size: 12px">
+                        <span
+                          class="d-block text-secondary"
+                          style="font-size: 12px"
+                        >
                           Mulai dari
                         </span>
                         <div class="d-flex align-items-baseline gap-1">
-                          <span class="package-card-price fw-bold fs-4"></span>
+                          <span class="package-card-price fw-normal fst-italic fs-4"></span>
                           <span class="small text-secondary">/ orang</span>
                         </div>
                       </div>
@@ -735,7 +597,8 @@
                         type="button"
                         class="btn btn-package-detail px-3 py-2 rounded-3 fw-semibold"
                       >
-                        Detail Paket <i class="fa-solid fa-arrow-right ms-1"></i>
+                        Detail Paket
+                        <i class="fa-solid fa-arrow-right ms-1"></i>
                       </button>
                     </div>
                   </div>
@@ -749,7 +612,7 @@
       <section class="contact-section py-5" id="contact-us">
         <div class="container">
           <!-- Heading Section -->
-          <div class="section-title text-center mb-5">
+          <div class="section-title text-center mb-5" data-aos="fade-up">
             <span
               class="section-category fw-semibold text-uppercase d-inline-flex align-items-center gap-2 mb-2"
               style="color: #0288a2"
@@ -769,7 +632,7 @@
           <!-- Contact Content -->
           <div class="row g-4 g-lg-5 align-items-stretch">
             <!-- Info Column -->
-            <div class="col-lg-5">
+            <div class="col-lg-5" data-aos="fade-up">
               <div class="row row-cols-1 row-cols-md-2 row-cols-lg-1 g-3 h-100">
                 <div class="col">
                   <div
@@ -862,7 +725,7 @@
             </div>
 
             <!-- Form Column -->
-            <div class="col-lg-7">
+            <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
               <div
                 class="formulir-box bg-white p-4 p-md-5 rounded-4 shadow-sm border h-100"
               >
@@ -1008,6 +871,7 @@
       <footer class="footer-section" style="background-color: #ffffff">
         <div
           class="footer-container container mb-0 p-4 p-md-5 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4"
+          data-aos="fade-up"
         >
           <div class="footer-content fw-bold fs-4 d-grid">
             <span style="color: #193652"
@@ -1022,9 +886,15 @@
             class="nav-link-footer row row-cols-2 row-cols-sm-auto g-2 g-sm-3 flex-shrink-0"
           >
             <a href="#hero-sect" class="nav-footer col fw-semibold">Beranda</a>
-            <a href="#about-section" class="nav-footer col fw-semibold">Tentang Kami</a>
-            <a href="#packages" class="nav-footer col fw-semibold">Paket Wisata</a>
-            <a href="#destinations" class="nav-footer col fw-semibold">Destinasi</a>
+            <a href="#about-section" class="nav-footer col fw-semibold"
+              >Tentang Kami</a
+            >
+            <a href="#packages" class="nav-footer col fw-semibold"
+              >Paket Wisata</a
+            >
+            <a href="#destinations" class="nav-footer col fw-semibold"
+              >Destinasi</a
+            >
             <a href="#contact-us" class="nav-footer col fw-semibold">Kontak</a>
           </div>
         </div>
@@ -1038,6 +908,265 @@
           >
         </div>
       </footer>
+    </div>
+    <div
+      class="form-payment d-none"
+      id="formPaymentModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="judulFormBooking"
+    >
+      <main class="container my-auto">
+        <div class="kartu-utama row g-0 position-relative">
+          <button
+            type="button"
+            id="tutupFormBooking"
+            class="btn-close btn-close-modal"
+            aria-label="Tutup form pemesanan"
+          ></button>
+
+          <!-- Panel Kiri: Live Preview & Ringkasan Trip -->
+          <aside class="col-lg-5 panel-kiri position-relative overflow-hidden d-flex flex-column">
+            <div class="panel-kiri-bg" id="panelKiriBg"></div>
+            <div class="panel-kiri-overlay"></div>
+
+            <div class="panel-kiri-inner position-relative d-flex flex-column h-100">
+              <p class="nama-brand mb-4">
+                Jelajah<span style="color: #03b3d7">Nusa</span>
+              </p>
+
+              <!-- Kondisi 1: Belum memilih paket -->
+              <div id="panelAwal" class="my-auto">
+                <h2 class="judul-panel">
+                  Liburan seru ke destinasi favorit Indonesia.
+                </h2>
+                <p class="teks-panel">
+                  Pilih paket, isi data, dan pesananmu langsung tercatat.
+                </p>
+
+                <ul class="daftar-fasilitas">
+                  <li>
+                    <i class="fa-solid fa-location-dot"></i> Bali, Bromo, Raja
+                    Ampat, Labuan Bajo
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-users"></i> Pemandu wisata
+                    berpengalaman
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-camera"></i> Spot foto terbaik di
+                    setiap destinasi
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-wallet"></i> Harga jelas, tanpa biaya
+                    tersembunyi
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Kondisi 2: Sudah memilih paket (Glassmorphism Live Preview) -->
+              <div id="panelPreview" class="d-none mt-auto">
+                <div class="preview-glass-card p-3 p-md-4 rounded-4">
+                  <span
+                    class="badge rounded-pill px-3 py-1 fw-semibold mb-2"
+                    id="previewDurasi"
+                    style="background-color: #ffa500; color: #193652"
+                  ></span>
+                  <h3 class="fw-bold fs-4 text-white mb-2" id="previewJudul"></h3>
+                  <p class="small mb-3" id="previewDeskripsi" style="color: rgba(255, 255, 255, 0.88)"></p>
+
+                  <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="preview-facility-pill rounded-pill px-2 py-1 small">
+                      <i class="fa-solid fa-hotel me-1"></i>Hotel
+                    </span>
+                    <span class="preview-facility-pill rounded-pill px-2 py-1 small">
+                      <i class="fa-solid fa-van-shuttle me-1"></i>Transport
+                    </span>
+                    <span class="preview-facility-pill rounded-pill px-2 py-1 small">
+                      <i class="fa-solid fa-compass me-1"></i>Pemandu
+                    </span>
+                  </div>
+
+                  <div class="preview-estimasi-box rounded-3 p-3" id="previewEstimasiBox">
+                    <div class="d-flex justify-content-between align-items-center small mb-1" style="color: rgba(255, 255, 255, 0.8)">
+                      <span>Estimasi Biaya</span>
+                      <span id="previewRincian"></span>
+                    </div>
+                    <div class="fw-bold fs-5" id="previewTotal" style="color: #ffa500"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kondisi 3: Tampilan Invoice (Ringkasan Trip & Langkah Selanjutnya) -->
+              <div id="panelInvoice" class="d-none mt-auto">
+                <div class="preview-glass-card p-3 p-md-4 rounded-4">
+                  <span
+                    class="badge rounded-pill px-3 py-1 fw-semibold mb-2"
+                    style="background-color: #0288a2; color: #ffffff"
+                  >
+                    Ringkasan Trip
+                  </span>
+                  <h3 class="fw-bold fs-4 text-white mb-3" id="invoicePreviewJudul"></h3>
+                  <p class="small fw-semibold text-uppercase mb-2" style="color: #ffa500; letter-spacing: 0.06em">
+                    Langkah Selanjutnya
+                  </p>
+                  <ol class="small ps-3 mb-0 d-flex flex-column gap-2" style="color: rgba(255, 255, 255, 0.9)">
+                    <li>Simpan nomor invoice resmi Anda sebagai bukti pemesanan.</li>
+                    <li>Tim pemandu JelajahNusa akan menghubungi Anda via WhatsApp/Email dalam 1×24 jam.</li>
+                    <li>Lakukan konfirmasi jadwal dan pembayaran DP untuk mengunci kuota trip.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Panel Kanan: Form & Invoice -->
+          <div class="col-lg-7 panel-kanan">
+            <!-- BAGIAN 1: FORM -->
+            <section id="bagianForm">
+              <h2 class="judul-bagian" id="judulFormBooking">Data Pemesan</h2>
+              <p class="sub">
+                Lengkapi data berikut untuk memesan paket wisata.
+              </p>
+
+              <form id="formBooking" novalidate>
+                <div class="mb-3">
+                  <label for="nama" class="form-label">Nama pemesan</label>
+                  <input
+                    type="text"
+                    id="nama"
+                    class="form-control"
+                    placeholder="Contoh: Budi Santoso"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="kontak" class="form-label">No. WhatsApp / Email</label>
+                  <input
+                    type="text"
+                    id="kontak"
+                    class="form-control"
+                    placeholder="Contoh: 081234567890 atau budi@email.com"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="paket" class="form-label">Pilihan paket</label>
+                  <select id="paket" class="form-select" required>
+                    <option value="">-- Pilih paket --</option>
+                    <option value="Bali Escape">
+                      Bali Escape - 4 Hari 3 Malam - Rp2.450.000
+                    </option>
+                    <option value="Bromo Sunrise Trip">
+                      Bromo Sunrise Trip - 2 Hari 1 Malam - Rp1.350.000
+                    </option>
+                    <option value="Raja Ampat Discovery">
+                      Raja Ampat Discovery - 5 Hari 4 Malam - Rp5.750.000
+                    </option>
+                    <option value="Labuan Bajo Explorer">
+                      Labuan Bajo Explorer - 3 Hari 2 Malam - Rp3.950.000
+                    </option>
+                  </select>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-sm-6">
+                    <label for="jumlah" class="form-label">Jumlah orang</label>
+                    <input
+                      type="number"
+                      id="jumlah"
+                      class="form-control"
+                      placeholder="Contoh: 3"
+                      min="1"
+                      max="20"
+                      required
+                    />
+                  </div>
+                  <div class="col-sm-6">
+                    <label for="berangkat" class="form-label">Tanggal berangkat</label>
+                    <input
+                      type="date"
+                      id="berangkat"
+                      class="form-control"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div id="pesanError" class="alert alert-danger d-none"></div>
+
+                <button type="submit" class="btn btn-villa w-100">
+                  Pesan Sekarang <i class="fa-solid fa-paper-plane ms-1"></i>
+                </button>
+              </form>
+            </section>
+
+            <!-- BAGIAN 2: INVOICE -->
+            <section id="bagianInvoice" class="d-none">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <h2 class="judul-bagian mb-1">Invoice Booking</h2>
+                  <div class="d-flex flex-wrap gap-3 small text-secondary">
+                    <span>No: <strong id="outInvoiceNo" style="color: #193652"></strong></span>
+                    <span>Tanggal Pesan: <strong id="outTglPesan" style="color: #193652"></strong></span>
+                  </div>
+                </div>
+                <span class="badge-status">
+                  <i class="fa-solid fa-circle-check me-1"></i> Terkonfirmasi
+                </span>
+              </div>
+              <p class="sub mt-2">Terima kasih, pesananmu sudah kami catat.</p>
+
+              <div class="ringkasan">
+                Atas nama <strong id="outNama"></strong> (<span id="outKontak"></span>) sudah booking paket
+                <strong id="outPaket"></strong>, berangkat tanggal
+                <strong id="outBerangkat"></strong>.
+              </div>
+
+              <table class="table tabel-invoice">
+                <tbody>
+                  <tr>
+                    <td>Durasi</td>
+                    <td class="text-end" id="outDurasi"></td>
+                  </tr>
+                  <tr>
+                    <td>Jumlah peserta</td>
+                    <td class="text-end" id="outPeserta"></td>
+                  </tr>
+                  <tr>
+                    <td>Harga per orang</td>
+                    <td class="text-end" id="outHarga"></td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="kotak-total">
+                <span>Total bayar</span>
+                <strong id="outTotal"></strong>
+              </div>
+
+              <div class="d-flex flex-column flex-sm-row gap-2 mt-3">
+                <button
+                  type="button"
+                  id="tombolKembali"
+                  class="btn btn-outline-villa flex-fill mt-0"
+                >
+                  Booking Lagi
+                </button>
+                <button
+                  type="button"
+                  id="tombolTutupInvoice"
+                  class="btn btn-villa flex-fill mt-0"
+                >
+                  Selesai
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
     </div>
     <script>
       const swiper = new Swiper(".swiper", {
