@@ -25,10 +25,10 @@ const destinationGuides = {
             ["Akses", "Bandara Ngurah Rai (DPS)"]
         ],
         spots: [
-            { label: "Tanah Lot", img: "https://images.unsplash.com/photo-1604999333679-b86d54738315?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Ubud", img: "https://images.unsplash.com/photo-1541666282672-5f4aad922c63?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Uluwatu", img: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Nusa Penida", img: "https://images.unsplash.com/photo-1619880889144-d6e252999afa?q=80&w=1200&auto=format&fit=crop" }
+            { label: "Tanah Lot", img: "https://images.unsplash.com/photo-1624935851312-845758a99160?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" },
+            { label: "Ubud", img: "https://images.unsplash.com/photo-1643346173514-74a489cedccf?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" },
+            { label: "Uluwatu", img: "https://images.unsplash.com/photo-1598751240191-fbe4a9a30e02?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" },
+            { label: "Nusa Penida", img: "https://images.unsplash.com/photo-1541666282672-5f4aad922c63?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" }
         ]
     },
     "raja-ampat": {
@@ -59,8 +59,8 @@ const destinationGuides = {
         spots: [
             { label: "Piaynemo", img: "https://images.unsplash.com/photo-1703769605297-cc74106244d9?q=80&w=1200&auto=format&fit=crop" },
             { label: "Wayag", img: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Arborek", img: "https://images.unsplash.com/photo-1619880889144-d6e252999afa?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Misool", img: "https://images.unsplash.com/photo-1604999333679-b86d54738315?q=80&w=1200&auto=format&fit=crop" }
+            { label: "Arborek", img: "https://zjglidcehtsqqqhbdxyp.supabase.co/storage/v1/object/public/atourin/images/destination/raja-ampat/desa-arborek-profile1640591970.png?x-image-process=image/resize,p_100,limit_1/imageslim" },
+            { label: "Misool", img: "https://images.unsplash.com/photo-1703769605332-79bcf45d1c5c?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" }
         ]
     },
     bromo: {
@@ -89,10 +89,10 @@ const destinationGuides = {
             ["Akses", "Surabaya / Malang (Darat)"]
         ],
         spots: [
-            { label: "Penanjakan", img: "https://images.unsplash.com/flagged/photo-1557804521-990f076ccb96?q=80&w=1200&auto=format&fit=crop" },
+            { label: "Perjalanan", img: "https://images.unsplash.com/photo-1696884422016-16693dc4f18d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" },
             { label: "Kawah Bromo", img: "https://images.unsplash.com/photo-1605860632725-fa88d0ce7a07?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Pasir Berbisik", img: "https://images.unsplash.com/photo-1541666282672-5f4aad922c63?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Savana", img: "https://images.unsplash.com/photo-1604999333679-b86d54738315?q=80&w=1200&auto=format&fit=crop" }
+            { label: "Pasir Berbisik", img: "https://indonesiajuara.asia/wp-content/uploads/2025/07/Pasir-Berbisik-Bromo-IndonesiaJuara-Trip_11zon_11zon-1024x576.webp" },
+            { label: "Savana", img: "https://asset.kompas.com/crops/0mMZ2aWsZjQ9Z3bZC0GoVO4040M=/0x0:1800x1200/1200x800/data/photo/2022/02/03/61fbfc67dc838.jpg" }
         ]
     },
     "labuan-bajo": {
@@ -122,9 +122,9 @@ const destinationGuides = {
         ],
         spots: [
             { label: "Pulau Padar", img: "https://images.unsplash.com/photo-1619880889144-d6e252999afa?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Pink Beach", img: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Pulau Komodo", img: "https://images.unsplash.com/photo-1703769605297-cc74106244d9?q=80&w=1200&auto=format&fit=crop" },
-            { label: "Pulau Kelor", img: "https://images.unsplash.com/photo-1604999333679-b86d54738315?q=80&w=1200&auto=format&fit=crop" }
+            { label: "Pink Beach", img: "https://images.unsplash.com/photo-1643044034131-001b53336bd0?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" },
+            { label: "Pulau Komodo", img: "https://plus.unsplash.com/premium_photo-1661876927592-7ce56910bbda?q=80&w=1563&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" },
+            { label: "Pulau Kelor", img: "https://www.komodoluxury.com/wp-content/uploads/2022/12/Kelor-Island-4.webp" }
         ]
     }
 };

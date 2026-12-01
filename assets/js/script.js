@@ -107,7 +107,7 @@ const dataPackBox = [
         articlePrice: "2450000",
         articleRating: "4.9",
         isBestSeller: true,
-        articleImage: "assets/images/hero-div-slide-image1.jpg"
+        articleImage: "https://images.unsplash.com/photo-1604999333679-b86d54738315?q=80&w=1925&auto=format&fit=crop"
     },
     {
         id: "2",
@@ -118,7 +118,7 @@ const dataPackBox = [
         articlePrice: "1350000",
         articleRating: "4.8",
         isBestSeller: false,
-        articleImage: "assets/images/hero-div-slide-image2.jpg"
+        articleImage: "assets/images/hero-div-slide-image4.jpg"
     },
     {
         id: "3",
@@ -140,7 +140,7 @@ const dataPackBox = [
         articlePrice: "3950000",
         articleRating: "4.8",
         isBestSeller: false,
-        articleImage: "assets/images/hero-div-slide-image4.jpg"
+        articleImage: "assets/images/hero-div-slide-image2.jpg"
     },
     
 ]
