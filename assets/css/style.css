@@ -189,9 +189,34 @@ section {
   color: #0288a2;
 }
 
+.footer-section {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-gelap) 100%);
+  color: #ffffff;
+}
+
+.footer-heading {
+  color: var(--oranye);
+  letter-spacing: 0.06em;
+}
+
 .nav-footer {
   text-decoration: none;
-  color: #000;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-footer:hover,
+.nav-footer:focus {
+  color: var(--oranye);
+}
+
+.footer-text {
+  max-width: 380px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.copyright-footer {
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* About Section */
@@ -583,10 +608,6 @@ section {
 .btn-contact:active {
   background-color: #193652;
   transform: translateY(-2px);
-}
-
-.footer-text {
-  max-width: 350px;
 }
 
 /* TAMPILAN TABLET */
