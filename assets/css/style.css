@@ -1010,4 +1010,44 @@ section {
   .sorting-button-packages {
     font-size: 12px;
   }
+
+  .btn-back-to-top {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+  }
+}
+
+/* Back to Top Button */
+.btn-back-to-top {
+  width: 48px;
+  height: 48px;
+  z-index: 1030;
+  background-color: var(--navy);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.25s ease;
+}
+
+.btn-back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.btn-back-to-top:hover,
+.btn-back-to-top:focus-visible {
+  background-color: var(--teal);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-3px);
 }
